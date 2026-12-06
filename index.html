@@ -274,6 +274,48 @@ button,.chipf,nav a,#tabbar a{-webkit-user-select:none;user-select:none;touch-ac
 .bestpill{display:inline-block;font-size:12px;font-weight:800;background:var(--lime);border:2px solid var(--ink);border-radius:999px;padding:2px 10px;margin-bottom:6px}
 .ovtag{font-size:12px;font-weight:700;background:var(--P-s);color:var(--P);border-radius:999px;padding:2px 9px}
 
+
+/* ---- conversa ---- */
+.chatwrap{display:flex;flex-direction:column;background:#fff;border-radius:24px;overflow:hidden;height:calc(100vh - 210px);min-height:420px}
+.chathead{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 14px;border-bottom:1px solid var(--line)}
+.chatlog{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px;background:var(--bg);-webkit-overflow-scrolling:touch}
+.msg{display:flex;gap:8px;align-items:flex-end;max-width:94%;animation:up .3s both}
+.msg.me{align-self:flex-end;flex-direction:row-reverse}
+.msg .av{font-size:22px;line-height:1}
+.bubble{background:#fff;border-radius:18px 18px 18px 6px;padding:10px 13px;font-size:14.5px;box-shadow:0 1px 0 var(--line2);overflow:hidden;min-width:0}
+.msg.me .bubble{background:var(--lime);border-radius:18px 18px 6px 18px}
+.bubble table.mini td,.bubble table.mini th{padding:5px 6px;font-size:12.5px}
+.bubble .tblwrap{margin:6px 0}
+.bubble .note{margin:6px 0}
+.chatimg{max-width:220px;border-radius:12px;display:block}
+.chatsug{display:flex;gap:6px;overflow-x:auto;padding:8px 10px;border-top:1px solid var(--line);scrollbar-width:none}
+.chatsug .chipf{white-space:nowrap;font-size:12.5px;padding:5px 11px}
+.chatbar{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line);background:#fff}
+.chatbar input{flex:1;min-width:0;border-radius:999px;border:2px solid var(--ink);padding:10px 16px}
+.chatbar button{border-radius:999px;min-width:46px}
+.hr{border:none;border-top:1px dashed var(--line2);margin:10px 0}
+.homechat{display:flex;gap:8px;margin-top:12px}
+.homechat input{flex:1;border-radius:999px;border:2px solid var(--ink);padding:12px 18px;font-size:15px}
+/* ---- seções recolhíveis ---- */
+details.fold{background:var(--paper);border-radius:22px;margin-bottom:14px;box-shadow:0 1px 0 var(--line2);overflow:hidden}
+details.fold>summary{list-style:none;display:flex;align-items:center;gap:10px;padding:16px 20px;cursor:pointer;user-select:none}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary .ft{font-family:var(--display);font-weight:800;font-size:18px;letter-spacing:-.02em}
+details.fold>summary .fx{margin-left:auto;font-size:12.5px;color:var(--muted);text-align:right}
+details.fold>summary .chev{font-size:20px;transition:transform .25s;margin-left:6px}
+details.fold:not([open])>summary .fx~.chev,details.fold>summary .chev{margin-left:8px}
+details.fold:not(:has(.fx))>summary .chev{margin-left:auto}
+details.fold[open]>summary .chev{transform:rotate(180deg)}
+details.fold>.foldbody{padding:0 20px 18px;animation:up .3s both}
+details.fold.mealfold{background:var(--bg);box-shadow:none;margin:8px 0;border-radius:18px}
+details.fold.mealfold>summary{padding:12px 14px}
+details.fold.mealfold>summary .ft{font-size:15.5px}
+details.fold.mealfold>.foldbody{padding:0 14px 14px}
+.dtag{font-size:11px;font-weight:800;border-radius:999px;padding:2px 8px;background:#EEF9D6;color:#3c6b12}
+.dtag.vg{background:#D4F57A;color:#1b1b1b}
+.livre{font-size:15px;padding:14px;border-radius:16px;background:var(--sun-s);text-align:center}
+@media (max-width:860px){.chatwrap{height:calc(100vh - 190px - env(safe-area-inset-bottom));border-radius:20px}details.fold>summary{padding:14px 16px}details.fold>.foldbody{padding:0 16px 16px}}
+
 @media print{
  body *{visibility:hidden}
  #print-area,#print-area *{visibility:visible}
@@ -410,6 +452,27 @@ F('chocolate_leite','Chocolate ao leite','Doces',540,7.2,59.6,30.3,2.2,'pronto',
 F('leite_condensado','Leite condensado','Doces',313,7.7,57.0,6.7,0,'pronto',SRC_T,{papel:'doce',min:10,typ:20,max:40,med:[20,'col. sopa']}),
 F('acucar','Açúcar refinado','Doces',387,0.3,99.5,0,0,'—',SRC_T,{papel:'doce',min:0,typ:5,max:15,med:[5,'col. chá']}),
 F('mel','Mel','Doces',309,0,84.0,0,0,'—',SRC_T,{papel:'doce',min:5,typ:10,max:25,med:[20,'col. sopa']}),
+// Mais alimentos do dia a dia
+F('leite_po_desn','Leite em pó desnatado','Laticínios',362,34.7,53.0,0.9,0,'pó',SRC_T,{papel:'lat',min:10,typ:20,max:30,med:[10,'col. sopa'],alias:'leite em po'}),
+F('leite_soja','Bebida de soja sem açúcar','Bebidas',33,2.9,1.7,1.6,0.4,'líquido',SRC_U,{papel:'lat',ml:true,soja:true,min:100,typ:200,max:350,med:[240,'copo'],alias:'leite de soja vegano'}),
+F('leite_coco','Leite de coco','Industrializados',197,2.0,2.8,21.3,0,'pronto',SRC_U,{papel:'gord',ml:true,min:20,typ:50,max:100,med:[15,'col. sopa']}),
+F('margarina','Margarina com sal','Óleos e gorduras',596,0,0,67.4,0,'pronto',SRC_T,{papel:'gord',min:3,typ:5,max:10,med:[5,'col. chá']}),
+F('tapioca','Tapioca (goma hidratada)','Cereais e massas',240,0,60,0,0.6,'goma pronta',SRC_R,{papel:'carb',min:30,typ:60,max:120,med:[30,'col. sopa cheia'],alias:'beiju crepioca'}),
+F('quinoa','Quinoa cozida','Cereais e massas',120,4.4,21.3,1.9,2.8,'cozida',SRC_U,{papel:'carb',min:50,typ:120,max:250,rend:2.7,cru:'Quinoa (crua)'}),
+F('bulgur','Trigo para quibe cozido','Cereais e massas',83,3.1,18.6,0.2,4.5,'cozido',SRC_U,{papel:'carb',min:50,typ:120,max:250,rend:2.5,cru:'Trigo para quibe',alias:'triguilho'}),
+F('pipoca','Pipoca com óleo e sal','Industrializados',448,9.9,70.3,15.9,14.3,'pronta',SRC_T,{papel:'carb',min:10,typ:25,max:50,med:[10,'xíc.'],alias:'milho de pipoca'}),
+F('ovo_frito','Ovo frito','Ovos',240,15.6,1.2,18.6,0,'frito',SRC_T,{papel:'prot',u:50,un:'unid.',step:1,min:50,typ:50,max:150,cru:'Ovos'}),
+F('batata_frita','Batata frita','Tubérculos',312,3.4,41.4,14.7,3.8,'frita',SRC_U,{papel:'carb',min:50,typ:100,max:200,med:[100,'porção pequena'],alias:'fritas restaurante'}),
+F('refrigerante','Refrigerante tipo cola','Bebidas',34,0,8.7,0,0,'líquido',SRC_T,{papel:'bebida',ml:true,min:150,typ:350,max:600,med:[350,'lata'],alias:'refri coca'}),
+F('pera','Pera','Frutas',53,0.6,14.0,0.1,3.0,'crua',SRC_T,{papel:'fruta',u:150,un:'unid.',step:0.5,min:75,typ:150,max:250,cru:'Pera'}),
+F('tangerina','Tangerina (mexerica)','Frutas',38,0.8,9.6,0.1,0.9,'crua (gomos)',SRC_T,{papel:'fruta',u:120,un:'unid.',step:0.5,min:60,typ:120,max:240,cru:'Tangerina',alias:'mexerica bergamota'}),
+F('limao','Limão','Temperos',32,0.9,11.1,0.1,1.2,'suco',SRC_T,{papel:'tempero',cru:'Limão'}),
+F('couve_flor','Couve-flor cozida','Verduras e legumes',19,1.2,3.9,0.3,2.1,'cozida',SRC_T,{papel:'veg',rend:0.9,cru:'Couve-flor'}),
+F('quiabo','Quiabo','Verduras e legumes',30,1.9,6.4,0.3,4.6,'cozido',SRC_T,{papel:'veg',cru:'Quiabo'}),
+F('rucula','Rúcula','Verduras e legumes',13,1.8,2.2,0.1,1.7,'crua',SRC_T,{papel:'veg',min:15,typ:30,max:80,cru:'Rúcula'}),
+F('agriao','Agrião','Verduras e legumes',17,2.7,2.3,0.2,2.1,'cru',SRC_T,{papel:'veg',min:15,typ:30,max:80,cru:'Agrião'}),
+F('palmito','Palmito em conserva','Verduras e legumes',23,1.8,4.3,0.4,3.2,'conserva',SRC_T,{papel:'veg',min:20,typ:50,max:120,cru:'Palmito'}),
+F('cogumelo','Cogumelo champignon em conserva','Verduras e legumes',25,1.9,5.1,0.3,2.4,'drenado',SRC_U,{papel:'veg',min:30,typ:80,max:200,cru:'Champignon',alias:'cogumelos'}),
 // Cafeteria, lanches e padaria
 F('pao_queijo','Pão de queijo','Pães',363,5.1,34.2,24.6,0.6,'assado',SRC_T,{papel:'carb',u:25,un:'unid. média',step:1,min:25,typ:50,max:125,alias:'cafeteria padaria lanche'}),
 F('croissant','Croissant de manteiga','Pães',406,8.2,45.8,21.0,2.6,'pronto',SRC_U,{papel:'carb',u:60,un:'unid.',step:0.5,min:30,typ:60,max:120,alias:'cafeteria padaria'}),
@@ -457,6 +520,52 @@ const DEFAULT_RECIPES=[
 {id:'estrogonofe',nome:'Estrogonofe de grão-de-bico',papel:'prato',refeicao:'almoco',porcoes:5,pesoFinal:900,tempo:35,
  ing:[['grao',500],['molho_tomate',150],['creme_leite',200],['cebola',80],['azeite',15]],
  modo:'Refogue a cebola no azeite, junte o grão-de-bico cozido e o molho de tomate; cozinhe 10 min. Desligue o fogo e misture o creme de leite.'}
+,{id:'feijoada_veg',nome:'Feijoada vegana',papel:'prato',refeicao:'almoco',porcoes:6,pesoFinal:1850,tempo:60,
+ ing:[['feijao_preto',800],['abobora',300],['batata_doce',300],['cenoura',150],['cebola',100],['alho',15],['couve',200],['oleo',20]],
+ modo:'Refogue cebola e alho no óleo, junte o feijão preto cozido com caldo, a abóbora, a batata-doce e a cenoura em cubos. Cozinhe 25 min até engrossar. Sirva com couve refogada.'},
+{id:'curry_grao',nome:'Curry de grão-de-bico com leite de coco',papel:'prato',refeicao:'jantar',porcoes:5,pesoFinal:1150,tempo:35,
+ ing:[['grao',500],['leite_coco',200],['tomate',300],['cebola',100],['alho',10],['oleo',15],['espinafre',100]],
+ modo:'Refogue cebola e alho, junte tomate picado e curry em pó (ou cúrcuma e cominho). Acrescente o grão-de-bico cozido e o leite de coco; cozinhe 10 min. Finalize com espinafre.'},
+{id:'moqueca_ovos',nome:'Moqueca de ovos',papel:'prato',refeicao:'almoco',porcoes:5,pesoFinal:1150,tempo:35,
+ ing:[['ovo',400],['tomate',300],['pimentao',150],['cebola',150],['leite_coco',200],['azeite',20]],
+ modo:'Em panela larga, faça camadas de cebola, tomate e pimentão com azeite. Cozinhe 10 min, junte o leite de coco e quebre os ovos por cima. Tampe e cozinhe até firmar.'},
+{id:'mujadara',nome:'Arroz com lentilha e cebola dourada',papel:'prato',refeicao:'almoco',porcoes:5,pesoFinal:1250,tempo:45,
+ ing:[['lentilha',500],['arroz',500],['cebola',300],['azeite',30]],
+ modo:'Doure bem a cebola fatiada no azeite (15 min, fogo baixo). Misture metade ao arroz com a lentilha cozidos e use o resto por cima.'},
+{id:'hamb_feijao',nome:'Hambúrguer de feijão',papel:'prato',refeicao:'jantar',porcoes:8,pesoFinal:620,tempo:35,step:1,unNome:'unid.',
+ ing:[['feijao',500],['farinha_mandioca',80],['cebola',80],['alho',10],['azeite',15]],
+ modo:'Escorra bem o feijão cozido e amasse. Junte cebola e alho refogados e a farinha até dar liga. Modele 8 discos e doure na frigideira ou asse 25 min a 200 °C.'},
+{id:'escond_lentilha',nome:'Escondidinho de lentilha',papel:'prato',refeicao:'jantar',porcoes:6,pesoFinal:1900,tempo:60,
+ ing:[['mandioca',900],['leite_int',150],['manteiga',20],['lentilha',500],['molho_tomate',200],['cebola',80],['mucarela',150]],
+ modo:'Refogue a lentilha cozida com cebola e molho de tomate. Amasse a mandioca com leite e manteiga. Monte lentilha embaixo, purê em cima, muçarela e gratine.'},
+{id:'sopa_abobora',nome:'Sopa cremosa de abóbora com grão-de-bico',papel:'prato',refeicao:'jantar',porcoes:5,pesoFinal:2000,tempo:40,
+ ing:[['abobora',1000],['batata',300],['grao',200],['cebola',100],['alho',10],['azeite',20],['agua',600]],
+ modo:'Refogue cebola e alho, junte abóbora e batata com a água e cozinhe 20 min. Bata no liquidificador e volte à panela com o grão-de-bico. Gengibre ralado dá um toque especial.'},
+{id:'torta_legumes',nome:'Torta de liquidificador de legumes',papel:'prato',refeicao:'jantar',porcoes:8,pesoFinal:1300,tempo:50,step:1,unNome:'fatia',
+ ing:[['farinha_trigo',200],['leite_int',300],['ovo',150],['oleo',60],['legumes',400],['milho',100],['ervilha',100],['mucarela',100],['fermento',10]],
+ modo:'Bata farinha, leite, ovos e óleo; misture o fermento. Coloque metade em forma untada, espalhe legumes, milho, ervilha e muçarela e cubra com o resto. Asse 40 min a 200 °C.'},
+{id:'quibe_abobora',nome:'Quibe de abóbora assado',papel:'prato',refeicao:'almoco',porcoes:6,pesoFinal:950,tempo:50,
+ ing:[['bulgur',400],['abobora',500],['cebola',80],['azeite',30]],
+ modo:'Amasse a abóbora cozida, junte o trigo hidratado e espremido, cebola, hortelã e azeite. Espalhe em assadeira, risque losangos e asse 35 min a 200 °C.'},
+{id:'strogonoff_cog',nome:'Strogonoff de cogumelos e grão-de-bico',papel:'prato',refeicao:'jantar',porcoes:4,pesoFinal:950,tempo:30,
+ ing:[['cogumelo',400],['grao',200],['creme_leite',200],['molho_tomate',150],['cebola',80],['azeite',15]],
+ modo:'Refogue cebola no azeite, junte cogumelos fatiados e grão-de-bico; acrescente molho de tomate e mostarda. Desligue e misture o creme de leite.'},
+{id:'overnight',nome:'Aveia dormida com banana e chia',papel:'lanche',refeicao:'cafe',porcoes:2,pesoFinal:540,tempo:5,
+ ing:[['aveia',80],['leite_int',300],['banana',120],['chia',20],['mel',20]],
+ modo:'Misture aveia, leite, chia e mel num pote, cubra com banana e deixe na geladeira de um dia para o outro.'},
+{id:'vitamina_vegana',nome:'Vitamina vegana de banana e amendoim',papel:'bebida',refeicao:'cafe',porcoes:2,pesoFinal:750,tempo:5,
+ ing:[['banana',240],['aveia',60],['pasta_amendoim',40],['leite_soja',400],['cacau_po',10]],
+ modo:'Bata tudo no liquidificador com gelo.'},
+{id:'arroz_forno',nome:'Arroz de forno vegetariano',papel:'prato',refeicao:'almoco',porcoes:6,pesoFinal:1800,tempo:40,
+ ing:[['arroz',800],['ervilha',150],['milho',150],['cenoura_crua',150],['ovo',100],['molho_tomate',200],['requeijao',100],['mucarela',200]],
+ modo:'Misture arroz cozido, legumes, ovos batidos, molho e requeijão. Coloque em refratário, cubra com muçarela e asse 20 min a 200 °C.'},
+{id:'panqueca_aveia',nome:'Panquequinha de aveia e banana',papel:'lanche',refeicao:'cafe',porcoes:2,pesoFinal:290,tempo:15,step:1,unNome:'panqueca',
+ ing:[['aveia',80],['banana',120],['ovo',100]],
+ modo:'Amasse a banana, misture os ovos e a aveia. Faça 6 panquequinhas em frigideira antiaderente, 2 min de cada lado.'},
+{id:'salada_quinoa',nome:'Salada de quinoa com grão-de-bico',papel:'prato',refeicao:'jantar',porcoes:4,pesoFinal:1080,tempo:25,
+ ing:[['quinoa',400],['grao',300],['tomate',200],['pepino',150],['azeite',30]],
+ modo:'Misture quinoa e grão-de-bico cozidos com tomate e pepino picados. Tempere com azeite, limão, sal e cheiro-verde.'}
+
 ];
 
 /* Combinações de refeição: [alimento, quem (A=ambos, P, T), gramas fixas opcionais] */
@@ -471,6 +580,21 @@ const TEMPLATES=[
 {id:'l6',nome:'Cuscuz com ovo',ref:['lanche','cafe'],tempo:20,itens:[['cuscuz','A'],['ovo','A'],['manteiga','A',5]],modo:'Hidrate o flocão com água e sal por 10 min, cozinhe no vapor e sirva com ovo e um pouco de manteiga.'},
 {id:'l7',nome:'Vitamina de frutas com aveia',ref:['lanche','cafe'],tempo:5,itens:[['leite_int','A'],['banana','A'],['morango','A'],['aveia','A']],modo:'Bata tudo no liquidificador.'},
 {id:'l8',nome:'Pão integral com pasta de amendoim e banana',ref:['lanche','cafe'],tempo:5,itens:[['pao_integral','A'],['pasta_amendoim','A'],['banana','A']],modo:'Espalhe a pasta de amendoim no pão e cubra com banana em rodelas.'},
+{id:'v1',nome:'Feijoada vegana com arroz',ref:['almoco'],tempo:60,itens:[['r_feijoada_veg','A'],['arroz','A'],['laranja','A']],modo:'Sirva a feijoada vegana com arroz e laranja (a vitamina C ajuda a aproveitar o ferro do feijão).'},
+{id:'v2',nome:'Curry de grão-de-bico com arroz',ref:['jantar','almoco'],tempo:35,itens:[['r_curry_grao','A'],['arroz','A'],['salada','A']],modo:'Sirva o curry com arroz e salada.'},
+{id:'v3',nome:'Moqueca de ovos com arroz',ref:['almoco','jantar'],tempo:35,carne:'tilapia',itens:[['r_moqueca_ovos','A'],['arroz','A'],['farinha_mandioca','A',15]],modo:'Sirva a moqueca com arroz e um pouco de farofa.'},
+{id:'v4',nome:'Arroz com lentilha e cebola dourada',ref:['almoco','jantar'],tempo:45,itens:[['r_mujadara','A'],['salada','A'],['iogurte_nat','A',60]],modo:'Sirva com salada e molho de iogurte.'},
+{id:'v5',nome:'Hambúrguer de feijão no pão',ref:['jantar'],tempo:35,itens:[['r_hamb_feijao','A'],['pao_frances','A'],['salada','A']],modo:'Monte no pão com salada.'},
+{id:'v6',nome:'Escondidinho de lentilha',ref:['jantar','almoco'],tempo:60,itens:[['r_escond_lentilha','A'],['salada','A']],modo:'Sirva com salada.'},
+{id:'v7',nome:'Sopa de abóbora com grão-de-bico e pão',ref:['jantar'],tempo:40,itens:[['r_sopa_abobora','A'],['pao_integral','A'],['queijo_minas','A']],modo:'Sirva a sopa com pão e queijo.'},
+{id:'v8',nome:'Torta de legumes e salada',ref:['jantar','lanche'],tempo:50,itens:[['r_torta_legumes','A'],['salada','A']],modo:'Sirva a torta com salada.'},
+{id:'v9',nome:'Quibe de abóbora com lentilha',ref:['almoco'],tempo:50,itens:[['r_quibe_abobora','A'],['lentilha','A'],['salada','A']],modo:'Sirva o quibe com lentilha e salada.'},
+{id:'v10',nome:'Strogonoff de cogumelos com arroz',ref:['jantar','almoco'],tempo:30,carne:'frango',itens:[['r_strogonoff_cog','A'],['arroz','A'],['salada','A']],modo:'Sirva com arroz e salada.'},
+{id:'v11',nome:'Arroz de forno vegetariano',ref:['almoco'],tempo:40,itens:[['r_arroz_forno','A'],['salada','A']],modo:'Sirva com salada.'},
+{id:'v12',nome:'Salada de quinoa com grão-de-bico e ovos',ref:['jantar'],tempo:25,itens:[['r_salada_quinoa','A'],['ovo','A']],modo:'Sirva a salada com ovos cozidos.'},
+{id:'l9',nome:'Aveia dormida com banana e chia',ref:['cafe','lanche'],tempo:5,itens:[['r_overnight','A']],modo:'Prepare na noite anterior.'},
+{id:'l10',nome:'Panquequinhas de aveia e banana',ref:['cafe','lanche'],tempo:15,itens:[['r_panqueca_aveia','A'],['iogurte_nat','A'],['mel','A',10]],modo:'Sirva as panquecas com iogurte e mel.'},
+{id:'l11',nome:'Tapioca com ovo e queijo',ref:['cafe','lanche'],tempo:10,itens:[['tapioca','A'],['ovo','A'],['queijo_minas','A']],modo:'Espalhe a goma na frigideira, recheie com ovo mexido e queijo.'},
 {id:'t1',nome:'Macarrão ao sugo com lentilha',ref:['almoco','jantar'],tempo:30,carne:'carne_moida',itens:[['macarrao','A'],['molho_tomate','A'],['lentilha','A'],['parmesao','A'],['salada','A'],['azeite','A',5]],modo:'Cozinhe o macarrão al dente. Refogue alho e cebola no azeite, junte o molho de tomate e a lentilha cozida e deixe apurar 5 min. Sirva com parmesão e salada.'},
 {id:'t2',nome:'Feijão, batata, ovos e legumes',ref:['almoco','jantar'],tempo:35,carne:'frango',itens:[['feijao','A'],['batata','A'],['ovo','A'],['legumes','A'],['azeite','A',5]],modo:'Cozinhe a batata em cubos e os legumes no vapor. Prepare os ovos cozidos ou mexidos. Sirva com o feijão e um fio de azeite.'},
 {id:'t3',nome:'Omelete com mandioca e salada',ref:['almoco','jantar'],tempo:30,itens:[['ovo','A'],['queijo_minas','A'],['mandioca','A'],['salada','A'],['azeite','A',5]],modo:'Cozinhe a mandioca até ficar macia. Bata os ovos com sal e o queijo picado e faça a omelete com pouco azeite. Sirva com a mandioca e a salada.'},
@@ -549,6 +673,7 @@ function loadState(){
  const d=defaultState();
  if(!s||typeof s!=='object'){S=d;return;}
  if(!('configurado' in s))s.configurado=true;
+ if(Array.isArray(s.recipes)){for(const r of DEFAULT_RECIPES)if(!s.recipes.some(x=>x.id===r.id))s.recipes.push(deep(r));}
  for(const k in d){if(!(k in s))s[k]=d[k];}
  for(const p of PEOPLE){s.perfis[p]=Object.assign({},d.perfis[p],s.perfis[p]||{});}
  S=s;
@@ -760,13 +885,19 @@ function computeWeekMeal(dayIdx,meal,m){
  const iso=addDays(S.week.start,dayIdx);
  m.res=planMeal({items:m.items,meal,date:iso,quem:'A',useLog:false});
 }
-function genWeek(keepPins){
+function covAvail(fid,av){if(STAPLES.includes(fid)||av.has(fid))return true;const g=EQUIV[fid]||[];return g.some(x=>av.has(x));}
+function tplCoverage(t,av){let need=0,have=0;for(const [fid0] of t.itens){const fid=fid0===LIQ?S.liquidoVitamina:fid0;const f=getFood(fid);if(!f)continue;if(f.receita){const r=S.recipes.find(x=>x.id===f.receita);if(!r)continue;for(const [i] of r.ing){if(STAPLES.includes(i))continue;need++;if(covAvail(i,av))have++;}continue;}if(STAPLES.includes(fid))continue;need++;if(covAvail(fid,av))have++;}return need?have/need:0;}
+function weekMissing(av){const miss=new Map();if(!S.week)return[];for(const day of S.week.days)for(const [m] of MEALS){const x=day.meals[m];for(const it of x.items){const f=getFood(it.fid);if(!f)continue;const ids=f.receita?(S.recipes.find(r=>r.id===f.receita)||{ing:[]}).ing.map(i=>i[0]):[it.fid];for(const id of ids){if(STAPLES.includes(id)||covAvail(id,av))continue;const g=getFood(id);if(g&&!(g.carne&&!PEOPLE.some(p=>allowed(p,g))))miss.set(g.cru||g.nome,g.id);}}}return[...miss.entries()];}
+function genWeek(keepPins,avail){
  const start=mondayOf(todayISO());const old=S.week;
  S.seed=(S.seed||1)+1;const R=rng(S.seed*7919);
  const pool=k=>allTemplates().filter(t=>t.ref.includes(k));
  const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
- const mains=shuffle(pool('almoco').concat(pool('jantar').filter(t=>!t.ref.includes('almoco'))).filter((t,i,a)=>a.indexOf(t)===i&&t.id!=='t9'));
- const lanches=shuffle(pool('lanche').filter(t=>t.id!=='t12'));
+ let mains=shuffle(pool('almoco').concat(pool('jantar').filter(t=>!t.ref.includes('almoco'))).filter((t,i,a)=>a.indexOf(t)===i&&t.id!=='t9'));
+ let lanches=shuffle(pool('lanche').filter(t=>t.id!=='t12'&&t.id!=='v8'));
+ const okDiet=t=>t.itens.every(([fid0,q])=>{const f=getFood(fid0===LIQ?S.liquidoVitamina:fid0);return !f||q!=='A'||PEOPLE.every(p=>allowed(p,f))||!f.carne;});
+ mains=mains.filter(okDiet);
+ if(avail&&avail.size){const sc=t=>tplCoverage(t,avail)+R()*0.25;mains=mains.map(t=>[sc(t),t]).sort((a,b)=>b[0]-a[0]).map(x=>x[1]);lanches=lanches.map(t=>[sc(t),t]).sort((a,b)=>b[0]-a[0]).map(x=>x[1]);}
  const week={start,days:[]};let mi=0;
  const nextMain=(meal)=>{for(let k=0;k<mains.length;k++){const t=mains[(mi+k)%mains.length];if(t.ref.includes(meal)){mains.splice((mi+k)%mains.length,1);mains.push(t);return t;}}return mains[0];};
  for(let d=0;d<7;d++){
@@ -782,7 +913,7 @@ function genWeek(keepPins){
  }
  // carne opcional (só para quem não tem restrição) em N almoços
  let n=+S.carneSemanalT||0;
- for(let d=0;d<7&&n>0;d++){const m=week.days[d].meals.almoco;const tpl=allTemplates().find(t=>t.id===m.tpl);if(tpl&&tpl.carne){m.items.push({fid:tpl.carne,quem:'T',fixP:null,fixT:null,limit:null});m.carneT=true;n--;}}
+ for(let d=0;d<7&&n>0;d++){const m=week.days[d].meals.almoco;const tpl=allTemplates().find(t=>t.id===m.tpl);if(tpl&&tpl.carne&&allowed('T',getFood(tpl.carne))){m.items.push({fid:tpl.carne,quem:'T',fixP:null,fixT:null,limit:null});m.carneT=true;n--;}}
  if(keepPins&&old&&old.days)for(let d=0;d<7;d++)for(const [ml] of MEALS){const om=old.days[d]&&old.days[d].meals[ml];if(om&&om.pin)week.days[d].meals[ml]=om;}
  S.week=week;
  for(let d=0;d<7;d++)for(const [ml] of MEALS)computeWeekMeal(d,ml,week.days[d].meals[ml]);
@@ -805,6 +936,14 @@ function fmtBuy(o){
  if(o.ml){return o.g>=1000?(Math.ceil(o.g/100)/10).toFixed(1).replace('.',',')+' L':Math.ceil(o.g/50)*50+' ml';}
  return o.g>=1000?(Math.ceil(o.g/100)/10).toFixed(1).replace('.',',')+' kg':Math.max(10,Math.ceil(o.g/10)*10)+' g';
 }
+
+function genDay(d,avail){
+ const R=rng((S.seed=(S.seed||1)+3)*104729+d);const used=new Set();for(let i=0;i<7;i++)if(i!==d)for(const [m] of MEALS)used.add(S.week.days[i].meals[m].tpl);
+ const pick=(m)=>{let pool=allTemplates().filter(t=>t.ref.includes(m)&&t.id!=='c_hab');if(avail&&avail.size)pool=pool.map(t=>[tplCoverage(t,avail)+R()*0.3,t]).sort((a,b)=>b[0]-a[0]).map(x=>x[1]);else pool=pool.map(t=>[R(),t]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);return pool.find(t=>!used.has(t.id))||pool[0];};
+ const day=S.week.days[d];
+ for(const [m] of MEALS){if(day.meals[m].pin)continue;if(m==='cafe')continue;const t=pick(m);used.add(t.id);day.meals[m]={nome:t.nome,tpl:t.id,items:tplItems(t),pin:false,carneT:false};computeWeekMeal(d,m,day.meals[m]);}
+ const iso=addDays(S.week.start,d);if(S.plans[iso])for(const [m] of MEALS){if(S.plans[iso][m]&&!S.plans[iso][m].livre)delete S.plans[iso][m];}
+}
 /* ===================== DESENHOS (traço à mão, originais) ===================== */
 const DS='fill="none" stroke="#2340C8" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"';
 const FACE=(x,y,s)=>{s=s||1;return `<circle cx="${x-6*s}" cy="${y}" r="${2.2*s}" fill="#2340C8" stroke="none"/><circle cx="${x+5*s}" cy="${y-1}" r="${2.2*s}" fill="#2340C8" stroke="none"/><path d="M${x-6*s} ${y+7*s} q${6*s} ${6*s} ${12*s} -1"/>`;};
@@ -825,7 +964,7 @@ const DOODLE={
  heart:`<svg viewBox="0 0 120 120"><g ${DS}><path d="M60 100C30 80 14 62 16 42c2-18 24-26 44-6 20-20 42-12 44 6 2 20-14 38-44 58z" fill="#FF6A48"/>${FACE(60,52)}</g></svg>`,
  bulb:`<svg viewBox="0 0 120 120"><g ${DS}><path d="M60 14c20 0 32 14 32 30 0 14-10 20-14 30H42c-4-10-14-16-14-30 0-16 12-30 32-30z" fill="#FFEF6E"/><path d="M44 84h32M48 96h24M54 106h12"/>${FACE(60,44)}<path d="M14 30l8 4M106 30l-8 4M8 52h10M102 52h10"/></g></svg>`
 };
-const PAGE_DOODLE={inicio:'sun',monte:'plate',semana:'calendar',casa:'fridge',receitas:'chef',preparar:'pot',registro:'notebook',compras:'cart',evolucao:'tape',config:'gear'};
+const PAGE_DOODLE={chat:'bulb',inicio:'sun',monte:'plate',semana:'calendar',casa:'fridge',receitas:'chef',preparar:'pot',registro:'notebook',compras:'cart',evolucao:'tape',config:'gear'};
 const TIPS=[
  'Proteína ajuda a construir e preservar músculos. Dividir entre as quatro refeições aproveita melhor do que concentrar tudo no jantar.',
  'Feijão com arroz — ou com pão, milho ou macarrão — forma uma proteína vegetal mais completa. A dupla brasileira funciona!',
@@ -842,12 +981,12 @@ const TIPS=[
 ];
 function doodle(k,cls){return (DOODLE[k]||'').replace('<svg ',`<svg class="${cls||'doodle'}" aria-hidden="true" `);}
 /* ===================== EMOJIS E DIDÁTICA ===================== */
-const EMOJI={macarrao:'🍝',macarrao_int:'🍝',macarrao_cru:'🍝',arroz:'🍚',arroz_int:'🍚',cuscuz:'🌽',aveia:'🥣',granola:'🥣',farinha_lactea:'🥛',fuba:'🌽',farinha_trigo:'🌾',farinha_mandioca:'🌾',milho:'🌽',pao_frances:'🥖',pao_forma:'🍞',pao_integral:'🍞',batata:'🥔',batata_doce:'🍠',mandioca:'🥔',feijao:'🫘',feijao_preto:'🫘',lentilha:'🫘',grao:'🫘',ervilha:'🫛',pts:'🌱',ovo:'🥚',leite_int:'🥛',leite_desn:'🥛',leite_po:'🥛',iogurte_nat:'🥛',iogurte_desn:'🥛',iogurte_grego:'🥛',queijo_minas:'🧀',mucarela:'🧀',queijo_prato:'🧀',ricota:'🧀',parmesao:'🧀',requeijao:'🧀',creme_leite:'🥛',manteiga:'🧈',frango:'🍗',patinho:'🥩',carne_moida:'🥩',tilapia:'🐟',atum:'🐟',legumes:'🥦',salada:'🥗',cenoura:'🥕',cenoura_crua:'🥕',brocolis:'🥦',abobrinha:'🥒',abobora:'🎃',chuchu:'🥒',couve:'🥬',espinafre:'🥬',tomate:'🍅',alface:'🥬',cebola:'🧅',beterraba:'🥗',pepino:'🥒',repolho:'🥬',pimentao:'🫑',berinjela:'🍆',molho_tomate:'🍅',banana:'🍌',maca:'🍎',laranja:'🍊',mamao:'🍈',manga:'🥭',morango:'🍓',melancia:'🍉',uva:'🍇',abacaxi:'🍍',abacate:'🥑',goiaba:'🍐',amendoim:'🥜',pasta_amendoim:'🥜',castanha_caju:'🌰',castanha_para:'🌰',chia:'🌱',linhaca:'🌱',azeite:'🫒',oleo:'🫗',doce_leite:'🍯',chocolate_po:'🍫',achocolatado:'🍫',cacau_po:'🍫',chocolate_leite:'🍫',leite_condensado:'🥛',acucar:'🍬',mel:'🍯',cafe:'☕',suco_laranja:'🧃',agua:'💧',alho:'🧄',sal:'🧂',fermento:'🧁',r_bolo:'🍰',pao_queijo:'🧀',croissant:'🥐',cappuccino:'☕',cafe_leite:'☕',queijo_quente:'🥪',pao_chapa:'🥖',acai:'🫐',biscoito_maisena:'🍪',biscoito_cream:'🍘',biscoito_recheado:'🍪',r_pizza:'🍕',r_lasanha:'🫕',r_panqueca:'🥞',r_hamburguer:'🍔',r_escondidinho:'🥘',r_sopa:'🍲',r_estrogonofe:'🍛'};
+const EMOJI={macarrao:'🍝',macarrao_int:'🍝',macarrao_cru:'🍝',arroz:'🍚',arroz_int:'🍚',cuscuz:'🌽',aveia:'🥣',granola:'🥣',farinha_lactea:'🥛',fuba:'🌽',farinha_trigo:'🌾',farinha_mandioca:'🌾',milho:'🌽',pao_frances:'🥖',pao_forma:'🍞',pao_integral:'🍞',batata:'🥔',batata_doce:'🍠',mandioca:'🥔',feijao:'🫘',feijao_preto:'🫘',lentilha:'🫘',grao:'🫘',ervilha:'🫛',pts:'🌱',ovo:'🥚',leite_int:'🥛',leite_desn:'🥛',leite_po:'🥛',iogurte_nat:'🥛',iogurte_desn:'🥛',iogurte_grego:'🥛',queijo_minas:'🧀',mucarela:'🧀',queijo_prato:'🧀',ricota:'🧀',parmesao:'🧀',requeijao:'🧀',creme_leite:'🥛',manteiga:'🧈',frango:'🍗',patinho:'🥩',carne_moida:'🥩',tilapia:'🐟',atum:'🐟',legumes:'🥦',salada:'🥗',cenoura:'🥕',cenoura_crua:'🥕',brocolis:'🥦',abobrinha:'🥒',abobora:'🎃',chuchu:'🥒',couve:'🥬',espinafre:'🥬',tomate:'🍅',alface:'🥬',cebola:'🧅',beterraba:'🥗',pepino:'🥒',repolho:'🥬',pimentao:'🫑',berinjela:'🍆',molho_tomate:'🍅',banana:'🍌',maca:'🍎',laranja:'🍊',mamao:'🍈',manga:'🥭',morango:'🍓',melancia:'🍉',uva:'🍇',abacaxi:'🍍',abacate:'🥑',goiaba:'🍐',amendoim:'🥜',pasta_amendoim:'🥜',castanha_caju:'🌰',castanha_para:'🌰',chia:'🌱',linhaca:'🌱',azeite:'🫒',oleo:'🫗',doce_leite:'🍯',chocolate_po:'🍫',achocolatado:'🍫',cacau_po:'🍫',chocolate_leite:'🍫',leite_condensado:'🥛',acucar:'🍬',mel:'🍯',cafe:'☕',suco_laranja:'🧃',agua:'💧',alho:'🧄',sal:'🧂',fermento:'🧁',r_bolo:'🍰',leite_po_desn:'🥛',leite_soja:'🥛',leite_coco:'🥥',margarina:'🧈',tapioca:'🫓',quinoa:'🌾',bulgur:'🌾',pipoca:'🍿',ovo_frito:'🍳',batata_frita:'🍟',refrigerante:'🥤',pera:'🍐',tangerina:'🍊',limao:'🍋',couve_flor:'🥦',quiabo:'🫛',rucula:'🥬',agriao:'🥬',palmito:'🌴',cogumelo:'🍄',r_feijoada_veg:'🍲',r_curry_grao:'🍛',r_moqueca_ovos:'🥘',r_mujadara:'🍚',r_hamb_feijao:'🍔',r_escond_lentilha:'🥘',r_sopa_abobora:'🎃',r_torta_legumes:'🥧',r_quibe_abobora:'🎃',r_strogonoff_cog:'🍄',r_overnight:'🥣',r_vitamina_vegana:'🥤',r_arroz_forno:'🍚',r_panqueca_aveia:'🥞',r_salada_quinoa:'🥗',pao_queijo:'🧀',croissant:'🥐',cappuccino:'☕',cafe_leite:'☕',queijo_quente:'🥪',pao_chapa:'🥖',acai:'🫐',biscoito_maisena:'🍪',biscoito_cream:'🍘',biscoito_recheado:'🍪',r_pizza:'🍕',r_lasanha:'🫕',r_panqueca:'🥞',r_hamburguer:'🍔',r_escondidinho:'🥘',r_sopa:'🍲',r_estrogonofe:'🍛'};
 const CAT_EMOJI={'Cereais e massas':'🌾','Pães':'🍞','Tubérculos':'🥔','Leguminosas':'🫘','Ovos':'🥚','Laticínios':'🥛','Carnes e peixes':'🍗','Verduras e legumes':'🥦','Frutas':'🍎','Oleaginosas e sementes':'🥜','Óleos e gorduras':'🫒','Doces':'🍬','Bebidas':'🥤','Industrializados':'🛒','Temperos':'🧂','Preparações':'🍽️','Outros':'🛍️'};
 function em(id){if(EMOJI[id])return EMOJI[id];const f=typeof getFood==='function'?getFood(id):null;return f?(CAT_EMOJI[f.cat]||'🍽️'):'🍽️';}
 function fname(f){return `<span class="em">${em(f.id)}</span>${esc(f.nome)}`;}
 const ROLE_FACT={carb:['🍞','Carboidrato','energia para o treino e o dia'],prot:['💪','Proteína','constrói e preserva músculos'],leg:['🫘','Leguminosa','proteína vegetal, fibras e ferro'],veg:['🥦','Verdura/legume','fibras, vitaminas e minerais'],fruta:['🍎','Fruta','vitaminas, fibras e doçura natural'],lat:['🥛','Laticínio','proteína e cálcio'],gord:['🫒','Gordura','sabor e vitaminas — em pequena quantidade'],doce:['🍯','Sobremesa','prazer também faz parte'],bebida:['🥤','Bebida','hidratação'],tempero:['🧂','Tempero','sabor'],prato:['🍽️','Preparação','prato completo']};
-const POPULAR={cafe:['banana','aveia','iogurte_nat','granola','leite_int','pao_frances','ovo','requeijao','mamao','chocolate_po','farinha_lactea','cafe'],almoco:['macarrao','arroz','feijao','ovo','batata','legumes','salada','lentilha','grao','mandioca','queijo_minas','pts','frango','doce_leite'],lanche:['pao_frances','ovo','requeijao','banana','iogurte_nat','r_bolo','maca','queijo_minas','aveia','castanha_caju','cafe','leite_int'],jantar:['r_pizza','macarrao','cuscuz','ovo','feijao','batata','salada','legumes','queijo_minas','r_sopa','r_hamburguer','pao_integral','frango','chocolate_leite']};
+const POPULAR={cafe:['banana','aveia','iogurte_nat','granola','leite_int','leite_po','pao_frances','ovo','requeijao','tapioca','cuscuz','mamao','chocolate_po','farinha_lactea','cafe'],almoco:['macarrao','arroz','feijao','ovo','batata','legumes','salada','lentilha','grao','mandioca','queijo_minas','pts','frango','doce_leite'],lanche:['pao_frances','ovo','requeijao','banana','iogurte_nat','r_bolo','maca','queijo_minas','aveia','castanha_caju','cafe','leite_int'],jantar:['r_pizza','macarrao','cuscuz','ovo','feijao','batata','salada','legumes','queijo_minas','r_sopa','r_hamburguer','pao_integral','frango','chocolate_leite']};
 /* efeitos */
 function fx(){
  document.addEventListener('pointerdown',e=>{const b=e.target.closest('button,.chipf,.quick a,.step,.chk label,nav a,#tabbar a,#more a');if(!b)return;
@@ -894,7 +1033,7 @@ function searchFoods(q,lim){q=norm(q).trim();if(!q)return [];const w=q.split(/\s
 function nutLine(n){return `${fmtN(n.kcal)} kcal · P ${fmtN(n.P)} g · C ${fmtN(n.C)} g · G ${fmtN(n.G)} g · F ${fmtN(n.F)} g`;}
 function printHTML(title,html){$('#print-area').innerHTML=`<h1>${esc(title)}</h1>${html}<p style="font-size:9pt;margin-top:14pt">NOSSA DIETA · ${new Date().toLocaleDateString('pt-BR')}. Quantidades e metas são estimativas de planejamento e não substituem avaliação nutricional individualizada.</p>`;setTimeout(()=>{if(!native({action:'print',title}))window.print();},80);}
 
-const PAGES=[['inicio','Início'],['monte','Monte nossa refeição'],['semana','Cardápio semanal'],['casa','O que temos em casa?'],['receitas','Receitas'],['preparar','Quanto preparar?'],['registro','Registro alimentar'],['compras','Lista de compras'],['evolucao','Evolução corporal'],['config','Configurações']];
+const PAGES=[['inicio','Início'],['chat','Conversa'],['monte','Monte nossa refeição'],['semana','Cardápio semanal'],['casa','O que temos em casa?'],['receitas','Receitas'],['preparar','Quanto preparar?'],['registro','Registro alimentar'],['compras','Lista de compras'],['evolucao','Evolução corporal'],['config','Configurações']];
 const R={};const UI={semDay:weekdayIdx(todayISO()),recTab:'receitas',recEdit:null,foodEdit:null,dbq:'',casaRes:null,regDate:todayISO(),regEdit:null,evoP:'P',evoMetric:'peso',search:''};
 let curPage='inicio';
 function go(p){if(location.hash==='#'+p){render(true);}else location.hash=p;}
@@ -902,13 +1041,14 @@ function render(top){
  const p=(location.hash||'#inicio').slice(1);curPage=R[p]?p:'inicio';
  if(!S.configurado){$('#nav').innerHTML='';$('#tabbar').innerHTML='';$('#tabbar').style.display='none';$('#main').innerHTML=R.setup();const mn=$('#main');mn.classList.add('anim');setTimeout(()=>mn.classList.remove('anim'),1400);const br=$('#brand');if(br)br.innerHTML=doodle('sun','')+'<div>NOSSA DIETA</div>';window.scrollTo(0,0);return;}
  $('#tabbar').style.display='';
- const TAB=[['inicio','🏠','Início'],['monte','🍽️','Montar'],['semana','📅','Semana'],['registro','📝','Registro']];const inMore=!TAB.some(t=>t[0]===curPage);
- $('#tabbar').innerHTML=TAB.map(([id,e,n])=>`<a href="#${id}" class="${id===curPage?'on':''}"><span class="ti">${e}</span>${n}</a>`).join('')+`<a href="#" data-a="moreOpen" class="${inMore?'on':''}"><span class="ti">${inMore?(MORE_EM[curPage]||'☰'):'☰'}</span>${inMore?({casa:'Em casa',receitas:'Receitas',preparar:'Preparar',compras:'Compras',evolucao:'Evolução',config:'Ajustes'})[curPage]:'Mais'}</a>`;
+ const TAB=[['inicio','🏠','Início'],['chat','💬','Conversa'],['semana','📅','Semana'],['monte','🍽️','Montar']];const inMore=!TAB.some(t=>t[0]===curPage);
+ $('#tabbar').innerHTML=TAB.map(([id,e,n])=>`<a href="#${id}" class="${id===curPage?'on':''}"><span class="ti">${e}</span>${n}</a>`).join('')+`<a href="#" data-a="moreOpen" class="${inMore?'on':''}"><span class="ti">${inMore?(MORE_EM[curPage]||'☰'):'☰'}</span>${inMore?({registro:'Registro',casa:'Em casa',receitas:'Receitas',preparar:'Preparar',compras:'Compras',evolucao:'Evolução',config:'Ajustes'})[curPage]:'Mais'}</a>`;
  $('#more').classList.add('hide');
  $('#nav').innerHTML=PAGES.map(([id,n],i)=>`<a href="#${id}" class="${id===curPage?'on':''}"><span>${pad(i+1)}</span>${n}</a>`).join('');
  const y=window.scrollY;
  $('#main').innerHTML=R[curPage]()+`<div class="disclaimer">${doodle('bulb','')}<span>As quantidades e metas nutricionais deste aplicativo são estimativas de planejamento e não substituem avaliação nutricional individualizada. Os dados ficam salvos apenas neste navegador.</span></div>`;
  const br=$('#brand');if(br){br.innerHTML=doodle('sun','')+'<div>NOSSA DIETA'+(S.configurado?'<small>'+esc(personName('P'))+' &amp; '+esc(personName('T'))+'</small>':'')+'</div>';}
+ autoFold();
  if(top){window.scrollTo(0,0);const mn=$('#main');mn.classList.add('anim');countUp(mn);clearTimeout(render._t);render._t=setTimeout(()=>mn.classList.remove('anim'),1400);}else window.scrollTo(0,y);
  const on=document.querySelector('nav a.on');if(on&&on.scrollIntoView&&window.innerWidth<860)on.scrollIntoView({inline:'center',block:'nearest'});
 }
@@ -918,7 +1058,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b
 document.addEventListener('change',e=>{const b=e.target.closest('[data-c]');if(!b)return;const f=C[b.dataset.c];if(f)f(b,e);});
 document.addEventListener('input',e=>{const b=e.target.closest('[data-i]');if(!b)return;const f=I[b.dataset.i];if(f)f(b,e);});
 A.go=b=>go(b.dataset.v);
-const MORE_EM={casa:'🧺',receitas:'👩‍🍳',preparar:'🍲',compras:'🛒',evolucao:'📈',config:'⚙️'};
+const MORE_EM={registro:'📝',casa:'🧺',receitas:'👩‍🍳',preparar:'🍲',compras:'🛒',evolucao:'📈',config:'⚙️'};
 A.moreOpen=()=>{const m=$('#more');m.innerHTML=`<div class="sheet"><div class="grab"></div><div class="grid">${PAGES.filter(p=>MORE_EM[p[0]]).map(([id,n])=>`<a href="#${id}" class="${id===curPage?'on':''}"><span>${MORE_EM[id]}</span>${n}</a>`).join('')}</div></div>`;m.classList.remove('hide');};
 document.addEventListener('click',e=>{const m=$('#more');if(m&&!m.classList.contains('hide')&&e.target===m)m.classList.add('hide');});
 
@@ -950,17 +1090,18 @@ R.inicio=()=>{
  let plan='';
  for(const [m,n] of MEALS){const pl=planFor(d,m);const st=PEOPLE.map(p=>logEntries(d,p).some(e=>e.meal===m)?`<span class="${p}" style="font-weight:700">✓ ${personName(p)}</span>`:'').filter(Boolean).join(' · ');
   plan+=`<div class="meal"><div class="mh"><span class="t">${S.refeicoes[m].hora}</span><h3>${n}</h3><span class="small" style="margin-left:auto">${st||'<span class="muted">não registrado</span>'}</span></div><div class="small muted" style="margin-top:4px">${pl?esc(pl.nome||'Planejado')+(pl.src==='semana'?' · do cardápio semanal':''):'sem planejamento'}</div></div>`;}
- const q=[['monte','Monte nossa refeição','plate'],['casa','O que temos em casa?','fridge'],['semana','Cardápio semanal','calendar'],['registro','Registrar alimentação','notebook'],['preparar','Quanto preparar?','pot'],['compras','Lista de compras','cart']];
- return `<div class="hero"><div><span class="pill">Hoje · ${fmtDate(d)}</span><h1>${greeting()}, ${esc(personName('P'))} &amp; ${esc(personName('T'))}!</h1><p>O que vamos comer hoje? Escolham os alimentos — o app mostra quanto cada um come e quanto preparar.</p><button data-a="go" data-v="monte">Montar uma refeição →</button></div>${doodle('sun','')}</div>
- <div class="steps3">
-  <a class="step" href="#monte"><div><h3>Escolham os alimentos</h3><p>Do jeito que vocês gostam: macarrão, feijão, ovo, pizza, doce de leite… sem informar quantidades.</p></div><span class="big">01</span></a>
-  <a class="step" href="#monte"><div><h3>O app calcula as porções</h3><p>Quanto ${esc(personName('P'))} come, quanto ${esc(personName('T'))} come e o total para preparar — com medidas de cozinha.</p></div><span class="big">02</span></a>
-  <a class="step" href="#registro"><div><h3>Registrem o que comeram</h3><p>O resto do dia se ajusta sozinho. Sem culpa, sem compensação — só equilíbrio.</p></div><span class="big">03</span></a>
- </div>
+ const q=[['semana','Cardápio da semana','calendar'],['registro','Registrar o que comemos','notebook'],['monte','Montar uma refeição','plate'],['compras','Lista de compras','cart'],['casa','O que temos em casa?','fridge'],['preparar','Quanto preparar?','pot']];
+ return `<div class="hero"><div><span class="pill">Hoje · ${fmtDate(d)}</span><h1>${greeting()}, ${esc(personName('P'))} &amp; ${esc(personName('T'))}!</h1><p>Escrevam o que precisam — montar a semana, comer fora, trocar um alimento — ou toquem nos atalhos.</p>
+  <div class="homechat"><input id="homechat" placeholder="Ex.: hoje vou almoçar no restaurante" autocomplete="off" enterkeyhint="send"><button data-a="homeChat">💬</button></div>
+  <div class="chips" style="margin-top:10px">${['Montar o cardápio da semana','Hoje vou comer fora','Refeição livre','O que tem para o jantar?'].map(x=>`<button class="chipf" data-a="chSay" data-v="${x}">${x}</button>`).join('')}</div></div>${doodle('sun','')}</div>
+ ${fold('h_hoje','🍽️ Planejamento de hoje',plan,true)}
  <div class="grid2">${cols}</div>
- <div class="tip"><span class="bignum">Você<br>sabia?</span><div><h3>Dica do dia</h3><p>${esc(tip)}</p><button class="sm" data-a="tipNext">Outra dica</button></div></div>
  <div class="quick">${q.map(([id,n,dd])=>`<a href="#${id}">${doodle(dd,'')}${n}</a>`).join('')}</div>
- <div class="panel"><h2>Planejamento de hoje</h2>${plan}</div>`;
+ ${fold('h_dica','💡 Dica do dia',`<p style="font-size:17px;margin:0 0 10px">${esc(tip)}</p><button class="sm ghost" data-a="tipNext">Outra dica</button>`,false)}
+ ${fold('h_como','❓ Como o app funciona',`<div class="steps3" style="margin:0">
+  <a class="step" href="#chat"><div><h3>Escrevam ou escolham</h3><p>Pela conversa ou tocando nos alimentos — sem informar quantidades.</p></div><span class="big">01</span></a>
+  <a class="step" href="#monte"><div><h3>O app calcula as porções</h3><p>Quanto ${esc(personName('P'))} come, quanto ${esc(personName('T'))} come e o total para preparar.</p></div><span class="big">02</span></a>
+  <a class="step" href="#registro"><div><h3>Registrem o que comeram</h3><p>O resto do dia se ajusta sozinho. Sem culpa, sem compensação.</p></div><span class="big">03</span></a></div>`,false)}`;
 };
 A.tipNext=()=>{UI.tipOff=(UI.tipOff||0)+1;refresh();};
 A.homeMonte=b=>{const B=S.builder;B.meal=b.dataset.v;B.date=todayISO();B.weekRef=null;const pl=planFor(B.date,B.meal);
@@ -1110,6 +1251,18 @@ A.resReg=()=>{const res=S.builder.result;UI.regDate=res.date;UI.regEdit={meal:re
 A.resPrep=()=>{S.preparar.fonte='builder';save();go('preparar');};
 A.resCombo=()=>{const B=S.builder;const n=prompt('Nome da combinação:',B.nome||'');if(!n||!n.trim())return;
  S.templatesCustom.push({id:'u'+uid(),nome:n.trim(),ref:[B.meal],tempo:'',modo:'',itens:B.items.map(i=>[i.fid,i.quem])});save();toast('Combinação salva.');};
+
+const FOLD_PAGES={config:1,receitas:1,evolucao:1};
+function autoFold(){if(!FOLD_PAGES[curPage])return;S.fold=S.fold||{};const main=$('#main');let i=0;
+ main.querySelectorAll('.panel').forEach(p=>{if(p.closest('details.fold'))return;const h=p.querySelector(':scope > h2, :scope > .row > h2, :scope > span.who');if(!h)return;
+  if(p.querySelector('[data-a=rfSave],[data-a=ffSave]'))return;
+  const key=curPage+'_'+(h.textContent||'').trim().slice(0,40);const open=key in S.fold?S.fold[key]:(curPage==='evolucao'?true:(i===0&&curPage!=='receitas'));i++;
+  const det=document.createElement('details');det.className='fold';det.dataset.fold=key;if(open)det.open=true;
+  const sum=document.createElement('summary');sum.innerHTML=`<span class="ft">${h.innerHTML}</span><span class="chev">⌄</span>`;
+  const body=document.createElement('div');body.className='foldbody';
+  h.remove();
+  while(p.firstChild)body.appendChild(p.firstChild);
+  det.appendChild(sum);det.appendChild(body);p.replaceWith(det);});}
 /* ---------- 03 Cardápio semanal ---------- */
 function mealTable(res,compact){
  if(!res)return '';let rows='';
@@ -1123,35 +1276,41 @@ R.semana=()=>{
  const W=S.week;const d=UI.semDay;const day=W.days[d];const iso=addDays(W.start,d);
  let sum='';for(const p of PEOPLE){let n={...ZERO};for(const [m] of MEALS){const r=effMeal(d,m).res;if(r&&r.nut&&r.nut[p])n=addNut(n,r.nut[p]);}const t=dailyTargets(p,iso);
   sum+=`<div><span class="who ${p}">${esc(personName(p))}</span><div class="small muted">${activityText(p,iso)}</div><div class="kv"><span>Energia</span><b>${fmtN(n.kcal)} / ${fmtN(t.kcal)} kcal</b></div>${bar(n.kcal,t.kcal,p)}<div class="kv"><span>Proteína</span><b>${fmtN(n.P)} / ${fmtN(t.P)} g</b></div>${bar(n.P,t.P,p)}<div class="kv"><span>Fibras</span><b>${fmtN(n.F)} / ${fmtN(t.F)} g</b></div>${bar(n.F,t.F,p)}</div>`;}
+ const sumTxt=PEOPLE.map(p=>{let n=0;for(const [m] of MEALS){const r=effMeal(d,m).res;if(r&&r.nut&&r.nut[p])n+=r.nut[p].kcal;}return `<span class="${p}">${esc(personName(p))} ${fmtN(n)}</span>`;}).join(' · ')+' kcal';
  let meals='';
  for(const [m,mn] of MEALS){const x=day.meals[m];const tpl=allTemplates().find(t=>t.id===x.tpl);
   const opts=allTemplates().filter(t=>t.ref.includes(m)||(m==='lanche'&&t.ref.includes('cafe'))||(m==='cafe'&&t.ref.includes('lanche')));
   const ef=effMeal(d,m);
-  meals+=`<div class="meal"><div class="mh"><span class="t">${S.refeicoes[m].hora}</span><h3>${mn}</h3><span class="muted">${esc(ef.nome)}</span>${ef.override?'<span class="ovtag">✏️ alterado só neste dia</span>':''}${x.pin?'<span class="pin">● fixada</span>':''}${x.carneT&&!ef.override?`<span class="tag">com carne para ${personName('T')}</span>`:''}</div>
-  ${mealTable(ef.res)}
-  <div class="row noprint" style="margin-top:8px"><button class="sm" data-a="swOpen" data-iso="${iso}" data-m="${m}">🔁 Mudar só neste dia</button>${ef.override?`<button class="sm ghost" data-a="swUndo" data-iso="${iso}" data-m="${m}">Voltar ao cardápio</button>`:''}</div>
-  <details class="noprint small" style="margin-top:6px"><summary>Mais opções (mudar em toda a semana)</summary><div class="row" style="margin-top:8px">
+  const livre=ef.override&&S.plans[iso][m].livre;
+  const kc=livre?'livre 🎉':PEOPLE.map(p=>ef.res&&ef.res.nut&&ef.res.nut[p]?`<span class="${p}">${fmtN(ef.res.nut[p].kcal)}</span>`:'').filter(Boolean).join(' · ')+(livre?'':' kcal');
+  const firstEm=ef.res&&ef.res.items&&ef.res.items[0]?em(ef.res.items[0].fid)+' ':'';
+  const body=(livre?`<div class="livre">Refeição livre 🎉 Aproveitem! Se quiserem, registrem o que comerem para ajustar o resto do dia.</div>`:mealTable(ef.res))+
+  `<div class="row noprint" style="margin-top:8px"><button class="sm" data-a="swOpen" data-iso="${iso}" data-m="${m}">🔁 Mudar só neste dia</button>${livre?'':`<button class="sm ghost" data-a="wLivre" data-iso="${iso}" data-m="${m}">🎉 Refeição livre</button>`}${ef.override?`<button class="sm ghost" data-a="swUndo" data-iso="${iso}" data-m="${m}">Voltar ao cardápio</button>`:''}</div>
+  ${ef.override?'<div class="small" style="margin-top:6px"><span class="ovtag">✏️ alterado só neste dia</span></div>':''}
+  <details class="noprint small" style="margin-top:8px"><summary>Mais opções (mudar em toda a semana)</summary><div class="row" style="margin-top:8px">
    <select data-c="wSwap" data-d="${d}" data-m="${m}"><option value="">Trocar por…</option>${opts.map(t=>`<option value="${t.id}">${esc(t.nome)}</option>`).join('')}</select>
    <select data-c="wCopy" data-d="${d}" data-m="${m}"><option value="">Copiar para…</option>${DIAS.map((n,i)=>i===d?'':`<option value="${i}">${n}</option>`).join('')}<option value="all">Todos os dias</option></select>
    <button class="sm ghost" data-a="wPin" data-d="${d}" data-m="${m}">${x.pin?'Desafixar':'Fixar'}</button>
    <button class="sm ghost" data-a="wEdit" data-d="${d}" data-m="${m}">Alterar ingredientes</button>
    <button class="sm ghost" data-a="wRecalc" data-d="${d}" data-m="${m}">Recalcular</button>
-   ${(m==='almoco'||m==='jantar')?`<button class="sm ghost" data-a="wMeat" data-d="${d}" data-m="${m}">${x.carneT?'Sem carne':'+ carne (só '+personName('T')+')'}</button>`:''}
+   ${(m==='almoco'||m==='jantar')&&allowed('T',getFood('frango'))?`<button class="sm ghost" data-a="wMeat" data-d="${d}" data-m="${m}">${x.carneT?'Sem carne':'+ carne (só '+personName('T')+')'}</button>`:''}
    ${m==='cafe'?'<button class="sm ghost" data-a="wKeepCafe" data-d="'+d+'">Manter este café na semana</button>':''}
   </div></details>
-  ${tpl&&tpl.modo?`<details class="small" style="margin-top:6px"><summary>Modo de preparo${tpl.tempo?' · '+tpl.tempo+' min':''}</summary><p>${esc(tpl.modo)}</p></details>`:''}
-  </div>`;}
- return phead('03','Cardápio semanal','Sugestão inicial — troquem, copiem e ajustem à vontade')+
- `<div class="panel noprint"><div class="row">
+  ${tpl&&tpl.modo&&!ef.override?`<details class="small" style="margin-top:6px"><summary>Modo de preparo${tpl.tempo?' · '+tpl.tempo+' min':''}</summary><p>${esc(tpl.modo)}</p></details>`:''}`;
+  meals+=fold('w_'+m,`${S.refeicoes[m].hora} · ${mn} <span class="muted" style="font-weight:500;font-size:13.5px">— ${firstEm}${esc(livre?'Refeição livre':ef.nome)}${x.pin?' 📌':''}</span>`,body,m==='almoco',kc).replace('class="fold"','class="fold mealfold"');}
+ const opts0=`<div class="row">
   <button data-a="wGen">Gerar nova semana</button>
   <label class="row small">Carne para ${personName('T')} em <select data-c="wMeatN">${[0,1,2,3,4,5,7].map(n=>`<option ${+S.carneSemanalT===n?'selected':''}>${n}</option>`).join('')}</select> almoços/semana</label>
   <button class="ghost" data-a="wPrint">Imprimir cardápio</button>
   <button class="ghost" data-a="wRecalcAll">Recalcular semana</button></div>
-  <p class="small muted" style="margin:8px 0 0">Ao gerar uma nova semana, refeições fixadas são mantidas. Pizza, bolo, doce de leite e chocolate entram naturalmente no planejamento.</p></div>
+  <p class="small muted" style="margin:8px 0 0">Ao gerar uma nova semana, refeições fixadas são mantidas. Pizza, bolo, doce de leite e chocolate entram naturalmente. Para montar considerando o que tem em casa, use a Conversa: “montar o cardápio da semana”.</p>`;
+ return phead('03','Cardápio semanal','Sugestão — mudem o que quiserem, até só para um dia')+
+ `<div class="noprint">${fold('w_opts','⚙️ Opções da semana',opts0,false)}</div>
  <div class="tabs">${DIAS.map((n,i)=>`<button data-a="wDay" data-v="${i}" class="${i===d?'on':''}">${n.slice(0,3)} ${new Date(addDays(W.start,i)+'T12:00').getDate()}</button>`).join('')}</div>
- <div class="panel"><h2>${DIAS[d]} <span class="muted" style="font-size:14px">${new Date(iso+'T12:00').toLocaleDateString('pt-BR')}</span></h2><div class="grid2" style="margin-bottom:8px">${sum}</div>${meals}</div>`;
+ <div class="panel"><h2>${DIAS[d]} <span class="muted" style="font-size:14px">${new Date(iso+'T12:00').toLocaleDateString('pt-BR')}</span></h2>${fold('w_resumo','📊 Resumo do dia',`<div class="grid2">${sum}</div>`,false,sumTxt)}${meals}</div>`;
 };
 A.wDay=b=>{UI.semDay=+b.dataset.v;refresh();};
+A.wLivre=b=>{setLivre(b.dataset.iso,[b.dataset.m]);refresh();toast('Refeição livre 🎉 — sem culpa e sem compensação.');};
 A.wGen=()=>{genWeek(true);save();refresh();toast('Nova semana gerada.');};
 A.wRecalcAll=()=>{for(let d=0;d<7;d++)for(const [m] of MEALS)computeWeekMeal(d,m,S.week.days[d].meals[m]);save();refresh();toast('Porções recalculadas com as metas atuais.');};
 C.wMeatN=b=>{S.carneSemanalT=+b.value;save();toast('Vale ao gerar a próxima semana; use “+ carne” para ajustar refeições já geradas.');};
@@ -1176,7 +1335,7 @@ A.wPrint=()=>{const W=S.week;let h='';
  printHTML('Cardápio semanal',h);};
 
 /* ---------- 04 O que temos em casa? ---------- */
-const CASA_COMUNS=['ovo','batata','tomate','feijao','queijo_minas','macarrao','cenoura','iogurte_nat','arroz','lentilha','grao','mandioca','cuscuz','pao_frances','pao_integral','leite_int','banana','molho_tomate','mucarela','ricota','abobrinha','brocolis','pts','farinha_trigo','ervilha','milho','espinafre','batata_doce','couve','alface','aveia','frango'];
+const CASA_COMUNS=['leite_po','tapioca','feijao_preto','abobora','cebola','ovo','batata','tomate','feijao','queijo_minas','macarrao','cenoura','iogurte_nat','arroz','lentilha','grao','mandioca','cuscuz','pao_frances','pao_integral','leite_int','banana','molho_tomate','mucarela','ricota','abobrinha','brocolis','pts','farinha_trigo','ervilha','milho','espinafre','batata_doce','couve','alface','aveia','frango'];
 function casaCover(fid,av){if(STAPLES.includes(fid))return fid;if(av.has(fid))return fid;const g=EQUIV[fid]||[];return g.find(x=>av.has(x))||null;}
 function casaSuggest(){
  const av=new Set(S.casa);const meal=S.casaMeal;const out=[];
@@ -1233,13 +1392,17 @@ R.receitas=()=>{
  `<div class="tabs">${[['receitas','Receitas'],['alimentos','Banco de alimentos'],['rotulo','Cadastrar produto pelo rótulo']].map(([v,l])=>`<button data-a="recTab" data-v="${v}" class="${tab===v||(v==='rotulo'&&tab==='alimentos'&&UI.foodEdit&&UI.foodEdit.__rotulo)?'on':''}">${l}</button>`).join('')}</div>${body}`;
 };
 A.recTab=b=>{const v=b.dataset.v;UI.recEdit=null;UI.foodEdit=null;if(v==='rotulo'){UI.recTab='alimentos';UI.foodEdit=newFoodDraft(true);}else UI.recTab=v;refresh();};
+const ANIMAL_IDS=['ovo','ovo_frito','mel','manteiga','doce_leite','leite_condensado','creme_leite','farinha_lactea','pao_queijo','croissant','queijo_quente','cappuccino','cafe_leite','pao_chapa','biscoito_maisena','biscoito_recheado'];
+function recipeDiet(r){let veg=true,vegan=true;for(const [id] of r.ing){const f=getFood(id);if(!f)continue;if(f.carne){veg=false;vegan=false;}if(f.cat==='Laticínios'||ANIMAL_IDS.includes(id))vegan=false;}return vegan?'vegana':(veg?'vegetariana':'com carne');}
+function dietTag(d){return d==='vegana'?'<span class="dtag vg">🌱 vegana</span>':(d==='vegetariana'?'<span class="dtag">🥚🧀 vegetariana</span>':'');}
+A.recDiet=b=>{UI.recDiet=b.dataset.v;refresh();};
 function recipeList(){
  const d=todayISO();
- return `<div class="row" style="margin-bottom:14px"><button data-a="recNew">Nova receita</button></div>`+S.recipes.map(r=>{
+ const fd=UI.recDiet||'todas';return `<div class="row" style="margin-bottom:14px"><button data-a="recNew">Nova receita</button>${seg('recDiet',[['todas','Todas'],['vegetariana','🥚 Vegetarianas'],['vegana','🌱 Veganas']],fd)}</div>`+S.recipes.filter(r=>fd==='todas'||(fd==='vegana'?recipeDiet(r)==='vegana':recipeDiet(r)!=='com carne')).map(r=>{
   const f=recipeFood(r);const t=recipeTotals(r);const pf=+r.pesoFinal||t.peso;const por=pf/r.porcoes;
   const pm=planMeal({items:[{fid:f.id,quem:'A',fixP:null,fixT:null,limit:null}],meal:r.refeicao||'jantar',date:d,quem:'A',useLog:false});
   const rec=p=>{const it=pm.items[0];return it[p]!=null?fmtQtyTxt(f,it[p]):'—';};
-  return `<div class="panel"><div class="row" style="justify-content:space-between"><h2>${esc(r.nome)}</h2><span class="small muted">${r.porcoes} porções · peso final ${fmtN(pf)} g${r.tempo?' · '+r.tempo+' min':''}</span></div>
+  return `<div class="panel"><div class="row" style="justify-content:space-between"><h2>${em('r_'+r.id)} ${esc(r.nome)} ${dietTag(recipeDiet(r))}</h2><span class="small muted">${r.porcoes} porções · peso final ${fmtN(pf)} g${r.tempo?' · '+r.tempo+' min':''}</span></div>
   <div class="tblwrap"><table><thead><tr><th></th><th class="num">kcal</th><th class="num">Prot.</th><th class="num">Carb.</th><th class="num">Gord.</th><th class="num">Fibras</th></tr></thead><tbody>
   <tr><td>Receita completa</td><td class="num">${fmtN(t.kcal)}</td><td class="num">${fmtN(t.P)} g</td><td class="num">${fmtN(t.C)} g</td><td class="num">${fmtN(t.G)} g</td><td class="num">${fmtN(t.F)} g</td></tr>
   <tr><td>Por 100 g</td><td class="num">${fmtN(f.kcal)}</td><td class="num">${fmtN(f.p,1)} g</td><td class="num">${fmtN(f.c,1)} g</td><td class="num">${fmtN(f.g,1)} g</td><td class="num">${fmtN(f.f,1)} g</td></tr>
@@ -1414,7 +1577,7 @@ function profile(f){const k=Math.max(f.kcal,1);return[f.p*4/k,f.c*4/k,f.g*9/k];}
 function subCandidates(fid,eaters,exclude){
  const f=getFood(fid);const pf=profile(f);const g=GROUP[f.papel]||'C';
  return allFoods().filter(c=>c.id!==fid&&!exclude.has(c.id)&&c.kcal>0&&eaters.every(p=>allowed(p,c))&&(GROUP[c.papel]||'C')===g&&c.papel!=='tempero')
-  .map(c=>{const pc=profile(c);let s=Math.hypot(pc[0]-pf[0],pc[1]-pf[1],pc[2]-pf[2]);if(c.papel!==f.papel)s+=0.12;if(!BASE_MAP[c.id]&&!c.receita)s+=0.05;if(c.cat==='Industrializados'&&f.cat!=='Industrializados')s+=0.08;if(Math.abs(c.f-f.f)>4)s+=0.04;return{c,s};})
+  .map(c=>{const pc=profile(c);let s=Math.hypot(pc[0]-pf[0],pc[1]-pf[1],pc[2]-pf[2]);if(c.papel!==f.papel)s+=0.12;if(!BASE_MAP[c.id]&&!c.receita)s+=0.05;if(c.cat==='Industrializados'&&f.cat!=='Industrializados')s+=0.08;if(Math.abs(c.f-f.f)>4)s+=0.04;if(/conserva|drenad/.test(c.estado||''))s+=0.03;if(S.casa&&S.casa.includes(c.id))s-=0.05;if((EQUIV[fid]||[]).includes(c.id))s-=0.03;return{c,s};})
   .sort((a,b)=>a.s-b.s).slice(0,3).map(x=>x.c);
 }
 function whyText(f,c){const n=ROLE_FACT[c.papel]||ROLE_FACT.prato;const pf=profile(f),pc=profile(c);const close=Math.hypot(pc[0]-pf[0],pc[1]-pf[1],pc[2]-pf[2])<0.15;
@@ -1543,8 +1706,178 @@ A.qfSave=()=>{const q=UI.qf;const nome=(q.nome||'').trim();if(!nome)return toast
  S.foodsCustom[o.id]=o;save();refreshFoodList();
  const back=q.back;UI.qf=null;
  if(back==='sheet'&&UI.sw){UI.sw.items.push({fid:o.id,quem:UI.sw.quem,fixP:null,fixT:null,limit:null});UI.sw.q='';UI.sw.res=null;renderSheet();}
+ else if(back==='chat'){closeSheet();if(UI.chatLast){chatPush('app',chatHandle(UI.chatLast));}refresh();setTimeout(scrollChat,60);}
  else{closeSheet();UI.search='';addToBuilder(o.id);save();refresh();}
  toast(`${em(o.id)} ${o.nome} salvo no seu banco de alimentos.`);};
+/* ===================== CONVERSA (assistente por regras, funciona offline) ===================== */
+const STOP=new Set('vou vamos ir comer comi comemos comer comida hoje amanha almoco almocar almocamos jantar janta jantamos lanche lanchar cafe-da-manha manha restaurante no na nos de do da dos das um uma uns umas e com o a os as eu nos gente quero queria quer pedir pedi pedimos vai ser tem teve meu minha prato porcao pouco muito ai isso essa esse esses essas foto fora casa lanchonete cafeteria padaria self service buffet marmita so ele ela para pra pro por favor la aqui dia semana tambem mais algum alguma quanto quantos posso pode podemos devo sera que mas entao ai tipo coisa coisas tava estava estou estamos ja agora depois antes junto juntos ambos dois duas cada acebolado acebolada grelhado grelhada assado assada frito frita cozido cozida temperado temperada bem mal passado passada ao molho caseiro caseira tipo grande pequeno pequena medio media prato feito pf porcao porção'.split(' '));
+const SYN=[['doce de leite','doce_leite'],['leite condensado','leite_condensado'],['leite de soja','leite_soja'],['leite de coco','leite_coco'],['feijao preto','feijao_preto'],['feijao tropeiro','feijao'],['feijao','feijao'],['arroz integral','arroz_int'],['arroz','arroz'],['bife','patinho'],['carne moida','carne_moida'],['carne','patinho'],['file de frango','frango'],['frango','frango'],['peixe','tilapia'],['tilapia','tilapia'],['atum','atum'],['vinagrete','salada'],['salada','salada'],['farofa','farinha_mandioca'],['batata frita','batata_frita'],['fritas','batata_frita'],['pure','batata'],['batata doce','batata_doce'],['batata','batata'],['macarronada','macarrao'],['espaguete','macarrao'],['macarrao','macarrao'],['lasanha','r_lasanha'],['pizza','r_pizza'],['ovo frito','ovo_frito'],['omelete','ovo'],['ovos','ovo'],['ovo','ovo'],['legumes','legumes'],['refri','refrigerante'],['coca','refrigerante'],['refrigerante','refrigerante'],['suco','suco_laranja'],['pao de queijo','pao_queijo'],['capuccino','cappuccino'],['cappuccino','cappuccino'],['cafe com leite','cafe_leite'],['pao na chapa','pao_chapa'],['misto','queijo_quente'],['queijo quente','queijo_quente'],['pao integral','pao_integral'],['pao frances','pao_frances'],['pao','pao_frances'],['tapioca','tapioca'],['cuscuz','cuscuz'],['acai','acai'],['mandioca','mandioca'],['aipim','mandioca'],['macaxeira','mandioca'],['quiabo','quiabo'],['couve','couve'],['mussarela','mucarela'],['muçarela','mucarela'],['queijo','queijo_minas'],['iogurte','iogurte_nat'],['leite em po','leite_po'],['leite','leite_int'],['granola','granola'],['banana','banana'],['maca','maca'],['mamao','mamao'],['laranja','laranja'],['chocolate','chocolate_leite'],['brigadeiro','chocolate_leite'],['bolo','r_bolo'],['croissant','croissant'],['biscoito','biscoito_maisena'],['bolacha','biscoito_maisena'],['cafe','cafe']];
+const REST_CHIPS=['arroz','feijao','salada','legumes','frango','patinho','tilapia','ovo_frito','ovo','batata_frita','batata','farinha_mandioca','macarrao','r_lasanha','mandioca','suco_laranja','refrigerante','r_pizza'];
+const SHOP_TIPS=['Feijão, lentilha e grão-de-bico rendem: cozinhe uma panela grande e congele em porções.','Frutas e legumes da estação são mais baratos — troque à vontade por outros da feira.','Ovos, PTS e leguminosas são as proteínas mais em conta para a semana.','Compre o arroz, o macarrão e as leguminosas secos: o app já converte o peso cozido em peso de compra.','Deixe a salada lavada e guardada em pote fechado: facilita montar o prato.'];
+const DIAS_N=['segunda','terca','quarta','quinta','sexta','sabado','domingo'];
+function parseDay(n){const t=todayISO();if(/\bamanha\b/.test(n))return addDays(t,1);if(/\bontem\b/.test(n))return addDays(t,-1);
+ for(let i=0;i<7;i++)if(new RegExp('\\b'+DIAS_N[i]).test(n)){const w=weekdayIdx(t);return addDays(t,(i-w+7)%7);}return t;}
+function parseMeal(n,iso){if(/cafe da manha|\bcafe-da-manha\b|desjejum/.test(n))return'cafe';if(/almoc/.test(n))return'almoco';if(/\blanch/.test(n))return'lanche';if(/\bjant/.test(n))return'jantar';
+ if(iso===todayISO()){const nm=nextMealFor('A'===S.me?'P':(S.me||'P'),iso);return nm||'jantar';}return'almoco';}
+function parseWho(n){const nm=p=>norm(personName(p)).split(' ')[0];
+ const hasP=new RegExp('\\b'+nm('P')+'\\b').test(n),hasT=new RegExp('\\b'+nm('T')+'\\b').test(n);
+ if(/\b(nos dois|a gente|nos|ambos|o casal|os dois|juntos|vamos)\b/.test(n)||(hasP&&hasT))return'A';
+ if(hasP)return'P';if(hasT)return'T';
+ if(/\b(eu|vou|comi|quero|so eu|sozinh)\b/.test(n))return S.me&&S.me!=='A'?S.me:'A';return'A';}
+const NUMW={um:1,uma:1,dois:2,duas:2,tres:3,quatro:4,cinco:5,meio:0.5,meia:0.5};
+function qtyIn(chunk,f){const w=chunk.match(/\b(um|uma|dois|duas|tres|quatro|cinco|meio|meia)\b/);if(w&&!/\d/.test(chunk)){const v=NUMW[w[1]];if(f.u)return v*f.u;if(f.med)return v*f.med[0];return null;}const m=chunk.match(/(\d+(?:[.,]\d+)?)\s*(kg|g|gramas?|ml|l|unid|unidades?|fatias?|colheres?|col)?/);if(!m)return null;let v=+m[1].replace(',','.');const u=m[2]||'';
+ if(/^kg$/.test(u))return v*1000;if(/^l$/.test(u))return v*1000;if(/^(g|grama|gramas|ml)$/.test(u))return v;if(v>20)return v;
+ if(f.u)return v*f.u;if(f.med)return v*f.med[0];return null;}
+function extractFoods(text){
+ let n=' '+norm(text).replace(/cafe da manha/g,' ').replace(/[;\n\/+]/g,',')+' ';
+ n=n.replace(/\b(e|com|mais)\b/g,',');
+ const chunks=n.split(/[,:.!?]/).map(s=>s.trim()).filter(Boolean);
+ const found=[],unknown=[];
+ for(const ch of chunks){
+  let left=' '+ch+' ';let hit=false;
+  for(const [k,id] of SYN){if(left.includes(' '+k+' ')||left.includes(' '+k+'s ')){const f=getFood(id);if(f&&!found.some(x=>x.fid===id)){found.push({fid:id,g:qtyIn(ch,f)});}left=left.replace(' '+k,' ');hit=true;}}
+  const words=left.split(/\s+/).filter(w=>w.length>2&&!STOP.has(w)&&!/^\d/.test(w)&&!DIAS_N.some(d=>w.startsWith(d))&&!PEOPLE.some(p=>norm(personName(p)).split(' ')[0]===w));
+  if(!words.length)continue;
+  const q=words.join(' ');let r=searchFoods(q,1);
+  if(r.length){const f=r[0];if(!found.some(x=>x.fid===f.id))found.push({fid:f.id,g:qtyIn(ch,f)});}
+  else if(words.join('').length>=4)unknown.push(words.join(' '));
+ }
+ return{found,unknown};
+}
+function chatPush(who,html){S.chat=S.chat||[];S.chat.push({who,html,t:Date.now()});if(S.chat.length>60)S.chat=S.chat.slice(-60);save();}
+let ACT_SEQ=0;function act(fn){const id='a'+(++ACT_SEQ)+uid();UI.chatAct=UI.chatAct||{};UI.chatAct[id]=fn;return id;}
+A.chAct=b=>{const f=UI.chatAct&&UI.chatAct[b.dataset.id];if(!f)return toast('Essa ação expirou — escreva de novo.');f(b);};
+function dayLabel(iso){const t=todayISO();if(iso===t)return'hoje';if(iso===addDays(t,1))return'amanhã';return DIAS[weekdayIdx(iso)].toLowerCase();}
+function quemLabel(q){return q==='A'?`${esc(personName('P'))} e ${esc(personName('T'))}`:esc(personName(q));}
+
+/* --- respostas --- */
+function helpHTML(){const ex=['Montar o cardápio da semana','Hoje vou almoçar no restaurante: arroz, feijão, salada e frango','Jantar livre no sábado','Acabou o feijão','Trocar macarrão por arroz no almoço de amanhã','O que tem para o jantar?','Tenho em casa: ovos, batata, tomate, queijo','Quanto posso comer de pão de queijo no lanche?'];
+ return `Posso ajudar com o cardápio de vocês. Exemplos do que dá para escrever (toque para usar):<div class="chips">${ex.map(e=>`<button class="chipf" data-a="chSay" data-v="${esc(e)}">${esc(e)}</button>`).join('')}</div><div class="small muted" style="margin-top:6px">Eu funciono no celular, sem internet: entendo frases simples sobre dia, refeição, pessoa e alimentos.</div>`;}
+A.chSay=b=>{chatSend(b.dataset.v);};
+function pantryCard(intro){const av=new Set(S.casa);const id=act(()=>{});
+ const list=CASA_COMUNS.concat(['leite_po','tapioca','feijao_preto','abobora','cebola','salada','legumes','frango']).filter((x,i,a)=>a.indexOf(x)===i&&getFood(x)).concat(S.casa.filter(x=>!CASA_COMUNS.includes(x)));
+ return `${intro||'Antes de montar a semana: o que vocês já têm em casa? Toque para marcar (pode escrever outros, ex.: “tenho em casa: abóbora, lentilha”).'}
+ <div class="chips" id="pantry">${[...new Set(list)].map(x=>{const f=getFood(x);return f?`<button class="chipf${av.has(x)?' on':''}" data-a="chPantry" data-fid="${x}"><span class="e">${em(x)}</span>${esc(shortName(f))}</button>`:'';}).join('')}</div>
+ <div class="row" style="margin-top:10px"><button data-a="chGenWeek">✨ Montar a semana com isso</button><button class="ghost sm" data-a="chGenWeek" data-v="all">Montar sem considerar a despensa</button></div>`;}
+A.chPantry=b=>{const id=b.dataset.fid;const on=!b.classList.contains('on');b.classList.toggle('on',on);S.casa=on?[...new Set(S.casa.concat(id))]:S.casa.filter(x=>x!==id);save();};
+A.chGenWeek=b=>{const useAv=b.dataset.v!=='all';const av=new Set(useAv?S.casa:[]);
+ genWeek(true,useAv?av:null);
+ const miss=useAv?weekMissing(av):[];
+ // lista de compras: marca como "tenho em casa" o que já existe
+ if(useAv){S.compras.excluir={};for(const id of S.casa){const f=getFood(id);if(f)S.compras.excluir[f.cru||f.nome]=true;}}
+ save();
+ let rows='';for(let d=0;d<7;d++){const x=S.week.days[d].meals;rows+=`<tr><td><b>${DIAS[d].slice(0,3)}</b></td><td>${em(x.almoco.items[0]?.fid)} ${esc(x.almoco.nome)}</td><td>${em(x.jantar.items[0]?.fid)} ${esc(x.jantar.nome)}</td></tr>`;}
+ const tips=SHOP_TIPS.slice().sort(()=>Math.random()-.5).slice(0,2);
+ chatPush('app',`Pronto! Montei a semana ${useAv?'priorizando o que vocês têm em casa':''} 🎉<div class="tblwrap"><table class="mini"><thead><tr><th></th><th>Almoço</th><th>Jantar</th></tr></thead><tbody>${rows}</tbody></table></div>
+ ${miss.length?`<div class="note warn"><b>Para essa semana faltam:</b> ${miss.slice(0,14).map(([n,id])=>`${em(id)} ${esc(n)}`).join(' · ')}${miss.length>14?' …':''}. Já estão na lista de compras.</div>`:(useAv?'<div class="note ok">Vocês já têm quase tudo para a semana!</div>':'')}
+ <div class="note info">💡 ${tips.map(esc).join('<br>💡 ')}</div>
+ <div class="row"><button class="sm" data-a="go" data-v="semana">Ver cardápio</button><button class="sm ghost" data-a="go" data-v="compras">Lista de compras</button></div>
+ <div class="small muted" style="margin-top:6px">Quer mudar algo? Escreva, por exemplo: “trocar o almoço de quarta”, “jantar livre no sábado”.</div>`);
+ refresh();};
+function planCard(iso,meal){const pl=planFor(iso,meal);if(!pl)return `Ainda não há nada planejado para ${MEAL_NAME[meal].toLowerCase()} de ${dayLabel(iso)}.`;
+ if(pl.livre)return `${MEAL_NAME[meal]} de ${dayLabel(iso)}: <b>refeição livre</b> 🎉`;
+ const r={items:pl.items};return `${MEAL_NAME[meal]} de ${dayLabel(iso)} — <b>${esc(pl.nome||'')}</b>${resTable(r)}<div class="row"><button class="sm ghost" data-a="swOpen" data-iso="${iso}" data-m="${meal}">🔁 Mudar</button></div>`;}
+function qtyCard(items,ctx,unknown,past){
+ const its=items.map(x=>({fid:x.fid,quem:ctx.quem==='A'?'A':ctx.quem,fixP:x.g!=null&&(ctx.quem==='A'||ctx.quem==='P')?x.g:null,fixT:x.g!=null&&(ctx.quem==='A'||ctx.quem==='T')?x.g:null,limit:null}))
+  .filter(i=>PEOPLE.filter(p=>i.quem==='A'||i.quem===p).some(p=>allowed(p,getFood(i.fid))));
+ if(!its.length)return null;
+ const res=planMeal({items:its,meal:ctx.meal,date:ctx.iso,quem:ctx.quem,useLog:true});
+ const notes=PEOPLE.flatMap(p=>(res.notes[p]||[]).filter(n=>n.t==='warn').map(n=>`<div class="note warn"><b class="${p}">${esc(personName(p))}:</b> ${esc(n.m)}</div>`)).join('');
+ const save=(reg)=>act(()=>{const pl=planFor(ctx.iso,ctx.meal);UI.sw={iso:ctx.iso,meal:ctx.meal,mode:'fora',quem:ctx.quem,origRows:pl&&!pl.livre?deep(pl.items):[],items:its,res};const rows=swFinalRows();
+  S.plans[ctx.iso]=S.plans[ctx.iso]||{};S.plans[ctx.iso][ctx.meal]={nome:'Refeição fora / escolhida',items:rows,quem:'A'};
+  if(reg)for(const p of PEOPLE){const x=rows.filter(r=>r[p]>0).map(r=>({fid:r.fid,g:r[p]}));if(x.length)setLog(ctx.iso,p,ctx.meal,S.refeicoes[ctx.meal].hora,x);}
+  UI.sw=null;save_();chatPush('app',reg?'Anotado e registrado ✅ As próximas refeições do dia já consideram isso.':'Salvo no cardápio ✅');refresh();});
+ const adj=act(()=>{UI.sw={iso:ctx.iso,meal:ctx.meal,mode:'fora',quem:ctx.quem,orig:[],origRows:(planFor(ctx.iso,ctx.meal)||{items:[]}).items,items:its,res:null,swapIdx:null,subs:null,q:''};openSheet();});
+ return `${past?'Confira o que foi comido e toque em <b>Registrar</b>. Para':'Calculei para'} <b>${quemLabel(ctx.quem)}</b> — ${MEAL_NAME[ctx.meal].toLowerCase()} de ${dayLabel(ctx.iso)}:${resTable(res)}${notes}
+ ${unknown.length?`<div class="note">Não reconheci: ${unknown.map(u=>`<button class="link" data-a="qfOpen" data-v="${esc(u)}" data-back="chat">“${esc(u)}” (cadastrar)</button>`).join(', ')}</div>`:''}
+ <div class="row"><button class="sm" data-a="chAct" data-id="${save(past)}">${past?'Registrar como comido':'Salvar no cardápio'}</button>${past?'':`<button class="sm ghost" data-a="chAct" data-id="${save(true)}">Salvar e registrar</button>`}<button class="sm ghost" data-a="chAct" data-id="${adj}">Ajustar</button></div>`;}
+function save_(){save();}
+function restChips(ctx){UI.chatSel=new Set();UI.chatCtx=ctx;
+ return `<div class="chips">${REST_CHIPS.filter(id=>getFood(id)&&(ctx.quem==='A'?PEOPLE:[ctx.quem]).every(p=>allowed(p,getFood(id)))).map(id=>`<button class="chipf" data-a="chRest" data-fid="${id}"><span class="e">${em(id)}</span>${esc(shortName(getFood(id)))}</button>`).join('')}</div><div class="row" style="margin-top:8px"><button class="sm" data-a="chRestCalc">Quanto posso comer?</button></div>`;}
+A.chRest=b=>{UI.chatSel=UI.chatSel||new Set();const id=b.dataset.fid;b.classList.toggle('on');if(UI.chatSel.has(id))UI.chatSel.delete(id);else UI.chatSel.add(id);};
+A.chRestCalc=()=>{if(!UI.chatSel||!UI.chatSel.size)return toast('Toque nos itens do prato.');const ctx=UI.chatCtx||{iso:todayISO(),meal:parseMeal('',todayISO()),quem:'A'};
+ const c=qtyCard([...UI.chatSel].map(fid=>({fid,g:null})),ctx,[],false);chatPush('me',[...UI.chatSel].map(id=>em(id)+' '+esc(shortName(getFood(id)))).join(', '));if(c)chatPush('app',c);refresh();scrollChat();};
+function setLivre(iso,meals){S.plans[iso]=S.plans[iso]||{};for(const m of meals)S.plans[iso][m]={nome:'Refeição livre 🎉',items:[],livre:true,quem:'A'};save();}
+
+function chatHandle(text,opts){
+ const n=' '+norm(text)+' ';const iso=parseDay(n);const meal=parseMeal(n,iso);const quem=parseWho(n);const ctx={iso,meal,quem};
+ const hasMeal=/cafe da manha|almoc|\blanch|\bjant/.test(n);
+ if(/^\s*(oi|ola|ajuda|help|bom dia|boa tarde|boa noite|como funciona|o que voce faz|menu)\b/.test(n))return helpHTML();
+ if(/(gera|gerar|monta|montar|cria|criar|faz|fazer|faca|planeja|planejar|novo|nova|refaz|refazer|organiza).{0,30}(semana|semanal|cardapio)/.test(n))return pantryCard();
+ if(/(gera|gerar|monta|montar|cria|criar|planeja|planejar|refaz|refazer|organiza|novo|nova).{0,20}\b(dia|plano diario|cardapio do dia|hoje|amanha|segunda|terca|quarta|quinta|sexta|sabado|domingo)\b/.test(n)&&!hasMeal){
+  if(!S.week)genWeek();const d=weekdayIdx(iso);genDay(d,new Set(S.casa));save();
+  const x=S.week.days[d].meals;return `Novo cardápio para ${dayLabel(iso)} (${DIAS[d].toLowerCase()}):<ul class="small">${MEALS.map(([m,mn])=>`<li><b>${mn}:</b> ${esc(x[m].nome)}</li>`).join('')}</ul><div class="row"><button class="sm" data-a="chGoDay" data-v="${d}">Ver as quantidades</button></div>`;}
+ if(/(livre|sair da dieta|fora da dieta|folga|chutar o balde|comer o que quiser|dia do lixo|jacar)/.test(n)){
+  const whole=/\bdia\b|\bdia todo\b|\bdia inteiro\b/.test(n)&&!hasMeal;const ms=whole?MEALS.map(m=>m[0]):[meal];
+  setLivre(iso,ms);const undo=act(()=>{for(const m of ms)if(S.plans[iso])delete S.plans[iso][m];save();chatPush('app','Desfeito: voltou ao cardápio planejado.');refresh();});
+  return `Combinado: ${whole?'o dia todo':MEALS.find(m=>m[0]===meal)[1].toLowerCase()} de ${dayLabel(iso)} fica como <b>refeição livre</b> 🎉 Aproveitem sem culpa — não é preciso compensar nada depois. Se quiserem, registrem o que comerem para eu ajustar o resto do dia.<div class="row" style="margin-top:6px"><button class="sm ghost" data-a="chAct" data-id="${undo}">Desfazer</button></div>`;}
+ if(/(tenho|temos|tem|comprei|compramos).{0,12}(em casa|na geladeira|na despensa|aqui)/.test(n)||/^ *(em casa|na geladeira)/.test(n)){
+  const {found}=extractFoods(text.replace(/.*?(casa|geladeira|despensa|aqui)\s*:?/i,''));if(found.length){S.casa=[...new Set(S.casa.concat(found.map(f=>f.fid)))];save();}
+  return pantryCard(found.length?`Anotei na despensa: ${found.map(f=>em(f.fid)+' '+esc(shortName(getFood(f.fid)))).join(', ')}. Confira e monte a semana:`:'Não reconheci os itens. Toque no que vocês têm:');}
+ let mt=n.match(/troca[r]?\s+(?:o |a |os |as )?(.+?)\s+(?:por|pelo|pela)\s+(.+?)\s*$/);
+ const ac=n.match(/\b(acabou|acabaram|sem|nao tem|nao temos|faltou|falta|nao gosto de|nao quero)\s+(?:o |a |os |as |de |mais )?(.+?)\s*$/);
+ if(mt||ac){
+  const fromTxt=mt?mt[1]:ac[2];const toTxt=mt?mt[2]:null;
+  const from=extractFoods(fromTxt).found[0];if(!from)return `Não reconheci o alimento “${esc(fromTxt.trim())}”. Tente o nome mais simples (ex.: feijão, arroz, ovo).`;
+  const ms=hasMeal?[meal]:MEALS.map(m=>m[0]);let hits=[];
+  for(const m of ms){const pl=planFor(iso,m);if(pl&&!pl.livre&&pl.items.some(i=>i.fid===from.fid))hits.push(m);}
+  if(!hits.length){if(ac&&!hasMeal){S.casa=S.casa.filter(x=>x!==from.fid);save();}return `${em(from.fid)} ${esc(shortName(getFood(from.fid)))} não está no cardápio de ${dayLabel(iso)}${hasMeal?' ('+MEAL_NAME[meal].toLowerCase()+')':''}. ${ac?'Tirei da lista do que tem em casa.':''}`;}
+  const outs=[];
+  for(const m of hits.slice(0,2)){const pl=planFor(iso,m);const orig=pl.items.filter(i=>(i.P||0)+(i.T||0)>0).map(i=>({fid:i.fid,quem:i.P!=null&&i.T!=null?'A':(i.P!=null?'P':'T'),fixP:null,fixT:null,limit:null}));
+   const idx=orig.findIndex(i=>i.fid===from.fid);const who=orig[idx].quem==='A'?PEOPLE:[orig[idx].quem];
+   let to=toTxt?extractFoods(toTxt).found[0]:null;let cand=to?[getFood(to.fid)]:subCandidates(from.fid,who,new Set(orig.map(i=>i.fid))).slice(0,1);
+   if(!cand.length||!cand[0]){outs.push(`Não achei substituto para ${MEAL_NAME[m].toLowerCase()}.`);continue;}
+   const c=cand[0];const items=swItemsFor(orig,idx,c.id,quem);const res=planMeal({items,meal:m,date:iso,quem:'A',useLog:true});
+   const sv=act(()=>{S.plans[iso]=S.plans[iso]||{};S.plans[iso][m]={nome:(pl.nome||'')+' (com troca)',items:res.items.filter(i=>(i.P||0)+(i.T||0)>0).map(i=>({fid:i.fid,quem:i.quem,P:i.P,T:i.T})),quem:'A'};save();chatPush('app','Troca salva ✅');refresh();});
+   const more=act(()=>{openSwap(iso,m);UI.sw.swapIdx=UI.sw.orig.findIndex(i=>i.fid===from.fid);if(UI.sw.swapIdx>=0)computeSubs();renderSheet();});
+   outs.push(`<b>${MEAL_NAME[m]}</b>: ${em(from.fid)} ${esc(shortName(getFood(from.fid)))} → ${em(c.id)} <b>${esc(c.nome)}</b>${to?'':' <span class="small muted">(melhor opção: '+esc(whyText(getFood(from.fid),c))+')</span>'}${resTable(res)}<div class="row"><button class="sm" data-a="chAct" data-id="${sv}">Salvar troca</button><button class="sm ghost" data-a="chAct" data-id="${more}">Ver outras opções</button></div>`);}
+  if(ac&&!hasMeal){S.casa=S.casa.filter(x=>x!==from.fid);save();}
+  return outs.join('<hr class="hr">');}
+ if(/(o que|oque|qual|quais).{0,25}(comer|cardapio|tem pra|tem para|temos|vamos|planejad)/.test(n)){
+  if(hasMeal)return planCard(iso,meal);return MEALS.map(([m])=>planCard(iso,m)).join('<hr class="hr">');}
+ const {found,unknown}=extractFoods(text);
+ const past=/\b(comi|comemos|almocei|almocamos|jantei|jantamos|lanchei|tomei|bebi)\b/.test(n);
+ if(found.length){const c=qtyCard(found,ctx,unknown,past);if(c)return c;return 'Esses alimentos não combinam com as restrições de quem vai comer. Escolha outros, por favor.';}
+ if(/(restaurante|fora|lanchonete|cafeteria|self|buffet|marmita|delivery|ifood|padaria|festa|aniversario|churrasco|viagem)/.test(n))
+  return `Certo: ${MEAL_NAME[meal].toLowerCase()} de ${dayLabel(iso)} fora de casa, para ${quemLabel(quem)}. Escreva o que vão comer (ex.: “arroz, feijão, salada e frango”) ou toque nos itens:${restChips(ctx)}`;
+ if(unknown.length)return `Não reconheci “${esc(unknown.join(', '))}”. Você pode <button class="link" data-a="qfOpen" data-v="${esc(unknown[0])}" data-back="chat">cadastrar esse alimento</button> ou escrever de outro jeito.`;
+ return helpHTML();
+}
+A.chGoDay=b=>{UI.semDay=+b.dataset.v;go('semana');};
+function chatSend(text){text=(text||'').trim();if(!text)return;UI.chatLast=text;chatPush('me',esc(text));
+ let reply;try{reply=chatHandle(text);}catch(e){reply='Algo deu errado ao entender a mensagem. Tente escrever de outro jeito.';console.error(e);}
+ chatPush('app',reply);if(curPage!=='chat')go('chat');else refresh();setTimeout(scrollChat,60);native({action:'haptic'});}
+function scrollChat(){const l=$('#chatlog');if(l)l.scrollTop=l.scrollHeight;const inp=$('#chatin');if(inp&&window.innerWidth>860)inp.focus();}
+A.chSend=()=>{const i=$('#chatin');if(!i)return;const v=i.value;i.value='';chatSend(v);};
+A.chPhoto=()=>{const f=$('#chatphoto');if(f)f.click();};
+A.chClear=()=>{if(!confirm('Apagar a conversa?'))return;S.chat=[];save();refresh();};
+A.chMe=b=>{S.me=b.dataset.v;save();refresh();};
+function photoReceived(file){const rd=new FileReader();rd.onload=()=>{const img=new Image();img.onload=()=>{const c=document.createElement('canvas');const sc=Math.min(1,420/Math.max(img.width,img.height));c.width=img.width*sc;c.height=img.height*sc;c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+ const url=c.toDataURL('image/jpeg',0.7);chatPush('me',`<img src="${url}" alt="foto do prato" class="chatimg">`);
+ S.chat=S.chat.map((m,i,a)=>{const imgs=a.filter(x=>x.html.includes('class="chatimg"'));return imgs.length>3&&imgs.indexOf(m)>-1&&imgs.indexOf(m)<imgs.length-3?{...m,html:'📷 (foto antiga removida para economizar espaço)'}:m;});
+ const ctx={iso:todayISO(),meal:parseMeal('',todayISO()),quem:S.me||'A'};
+ chatPush('app',`Foto guardada 📷 Eu funciono sem internet, então não consigo reconhecer os alimentos da imagem sozinho. Toque no que tem no prato (ou escreva) e eu calculo quanto cada um pode comer no ${MEAL_NAME[ctx.meal].toLowerCase()}:${restChips(ctx)}`);
+ refresh();setTimeout(scrollChat,60);};img.src=rd.result;};rd.readAsDataURL(file);}
+
+R.chat=()=>{
+ const msgs=(S.chat||[]);
+ if(!msgs.length){chatPush('app',`Olá, ${esc(personName('P'))} e ${esc(personName('T'))}! 👋 `+helpHTML());}
+ const sug=['Montar o cardápio da semana','Hoje vou almoçar fora','Jantar livre no sábado','O que tem para o jantar?','Acabou o feijão'];
+ return `<div class="chatwrap"><div class="chathead"><span class="label">Quem está escrevendo?</span>${seg('chMe',[['P',esc(personName('P'))],['T',esc(personName('T'))],['A','Os dois']],S.me||'A')}<button class="link" data-a="chClear" style="margin-left:auto">limpar</button></div>
+ <div id="chatlog" class="chatlog">${(S.chat||[]).map(m=>`<div class="msg ${m.who}">${m.who==='app'?'<span class="av">☀️</span>':''}<div class="bubble">${m.html}</div></div>`).join('')}</div>
+ <div class="chatsug">${sug.map(s=>`<button class="chipf" data-a="chSay" data-v="${esc(s)}">${esc(s)}</button>`).join('')}</div>
+ <div class="chatbar"><button class="ghost" data-a="chPhoto" aria-label="Foto">📷</button><input id="chatin" placeholder="Escreva: hoje vou almoçar fora, comi pão de queijo…" autocomplete="off" enterkeyhint="send"><button data-a="chSend" aria-label="Enviar">➤</button></div>
+ <input type="file" id="chatphoto" accept="image/*" class="hide"></div>`;
+};
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.id==='chatin'){e.preventDefault();A.chSend();}
+ if(e.key==='Enter'&&e.target&&e.target.id==='homechat'){e.preventDefault();const v=e.target.value;e.target.value='';chatSend(v);}});
+document.addEventListener('change',e=>{if(e.target&&e.target.id==='chatphoto'&&e.target.files[0]){photoReceived(e.target.files[0]);e.target.value='';}});
+A.homeChat=()=>{const i=$('#homechat');const v=i?i.value:'';if(i)i.value='';if(v.trim())chatSend(v);else go('chat');};
+
+/* ---------- seções que abrem e fecham ---------- */
+function fold(key,title,inner,openDefault,extra){S.fold=S.fold||{};const open=key in S.fold?S.fold[key]:openDefault;
+ return `<details class="fold" data-fold="${key}" ${open?'open':''}><summary><span class="ft">${title}</span>${extra?`<span class="fx">${extra}</span>`:''}<span class="chev">⌄</span></summary><div class="foldbody">${inner}</div></details>`;}
+document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.classList&&d.classList.contains('fold')){S.fold=S.fold||{};S.fold[d.dataset.fold]=d.open;save();}},true);
 /* ---------- 07 Registro alimentar ---------- */
 R.registro=()=>{
  const d=UI.regDate;
